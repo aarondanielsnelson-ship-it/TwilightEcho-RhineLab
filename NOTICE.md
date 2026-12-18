@@ -1,6 +1,6 @@
 # 版权、许可与第三方声明 (NOTICE)
 
-本文件说明本仓库（R16 补丁工程）及 GitHub Releases 中分发的 Windows 完整安装包与补丁包的版权归属、第三方组件许可及非代码资产边界。
+本文件说明本仓库（R17 补丁工程）及 GitHub Releases 中分发的 Windows 完整安装包与补丁包的版权归属、第三方组件许可及非代码资产边界。
 
 ## 1. 本仓库代码范围（MIT License）
 
@@ -18,7 +18,7 @@
 
 ## 3. Release 完整安装包（EXE）第三方组件说明
 
-GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R16-Universal-x64.exe`）打包了未修改的 Twilight Echo 1.3.1 官方构建、打好 R16 补丁的莱茵生命 0.2.9 插件、嵌入式 Python 运行时及辅助脚本。各组件保留其原许可证，不被本仓库统一改授 MIT：
+GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R17-Universal-x64.exe`）打包了未修改的 Twilight Echo 1.3.1 官方构建、打好 R17 补丁的莱茵生命 0.2.9 插件、嵌入式 Python 运行时及辅助脚本。各组件保留其原许可证，不被本仓库统一改授 MIT：
 
 ### 3.1 核心播放器与桌面运行时
 - **Twilight Echo 1.3.1 本体**（`resources/app.asar` 等）：**Apache License 2.0**。原文见 [licenses/APACHE-2.0.txt](./licenses/APACHE-2.0.txt)，上游完整第三方归属声明见 [licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt](./licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt)（对应上游 tag `v1.3.1`）。
@@ -38,7 +38,7 @@ GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab
 
 ### 3.3 嵌入式 Python 运行时（`tools/runtime/`）
 - **Python 3.13.12 Windows Embeddable Package**：遵循 **Python Software Foundation License Version 2**（并附随内嵌 OpenSSL 3.0.18、SQLite 3.50.4、libffi 等声明），原文见 [licenses/PYTHON-PSF-LICENSE.txt](./licenses/PYTHON-PSF-LICENSE.txt)。
-- 说明：R16 安装包**未捆绑** `ncmdump.exe`（`tools/pipeline.py` 仅在用户本机存在该工具时按需调用）。
+- 说明：R17 安装包**未捆绑** `ncmdump.exe`（`tools/pipeline.py` 仅在用户本机存在该工具时按需调用）。
 
 ### 3.4 莱茵生命 0.2.9 插件字体与前端依赖
 - **MiSans 字体**（`MiSans-Light.woff2` / `MiSans-Regular.woff2` / `MiSans-Demibold.woff2` / `MiSans-Bold.woff2`）：Copyright © 2020-2025 Beijing Xiaomi Mobile Software Co.,Ltd.，按 MiSans 字体协议随应用原样嵌入；**不是 MIT**，不得将字体文件作为独立字体包或商品再分发。详见 [licenses/MISANS-NOTICE.txt](./licenses/MISANS-NOTICE.txt) 与 [licenses/MISANS-LICENSE.pdf](./licenses/MISANS-LICENSE.pdf)。
