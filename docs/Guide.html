@@ -1,32 +1,51 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>莱茵生命 · R17 通用完整版使用说明书</title>
+<title>Twilight Echo · 莱茵生命 R19 Shelf HQ Pace 使用说明书</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#19373a;background:#e6efee;font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif}main{max-width:860px;margin:32px auto}article{padding:42px 7%;background:#fff;margin-bottom:22px;box-shadow:0 12px 36px #2349470d;border-top:5px solid #137665}header,footer{display:flex;align-items:center;justify-content:space-between;color:#176959;gap:12px;font:600 12px/1.5 Consolas,monospace;letter-spacing:1px}header{border-bottom:1px solid #c7d9d7;padding-bottom:12px}footer{border-top:1px solid #c7d9d7;padding-top:14px;margin-top:25px}h1{font-size:clamp(26px,5vw,39px);letter-spacing:1px;line-height:1.35;margin:26px 0 8px}h2{font-size:20px;margin:25px 0 8px}h2 span{font:16px Consolas;color:#198873;margin-right:14px}p{margin:6px 0 12px}ol{padding-left:1.6em;margin:8px 0}li{margin:6px 0}li::marker,b,a{color:#086854}aside{padding:13px 18px;background:#eaf6f2;border-left:3px solid #148772;margin:16px 0}code,kbd{font:600 .94em Consolas,monospace;background:#eff3f4;padding:2px 5px;border-radius:3px;white-space:nowrap}table{width:100%;border-collapse:collapse;font-size:.93em}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #dce8e5;vertical-align:top}th{color:#126353;background:#edf6f3}small{color:#496467}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:15px}a{text-underline-offset:4px}a:focus{outline:2px solid #197c70}section{break-inside:avoid}@media(max-width:600px){main{margin:0}article{padding:24px 5%}td,th{padding:6px 4px}table{font-size:13px}nav{gap:10px}}@page{size:A4;margin:15mm}@media print{body{background:white;font-size:10.5pt;line-height:1.58}main{margin:0;max-width:none}article{padding:5mm 0 0;box-shadow:none;break-after:page;margin:0}article:last-child{break-after:auto}nav{display:none}h1{font-size:22pt;margin:15px 0 5px}h2{font-size:14pt;margin:16px 0 6px}td,th{padding:5px 7px}aside{padding:8px 12px;margin:10px 0}footer{margin-top:16px}}
-@media print{#controls td{padding:3px 5px;font-size:9pt}#controls h2{margin-top:9px}#controls p{margin-bottom:5px}}</style>
+@media print{#controls td{padding:3px 5px;font-size:9pt}#controls h2{margin-top:9px}#controls p{margin-bottom:5px}}article{scroll-margin-top:18px}td:first-child{width:21%}#controls td:first-child{width:18%}#controls td:nth-child(2){width:29%}kbd{border:1px solid #c9dcd8;padding:1px 5px;border-radius:5px}code{white-space:normal;overflow-wrap:anywhere}tr{break-inside:avoid}@media print{*{print-color-adjust:exact}article{min-height:258mm;display:flex;flex-direction:column}footer{margin-top:auto}section{margin-bottom:5px}#controls table{font-size:9.5pt}#controls td{font-size:9.5pt;padding:4px 6px}#controls p{font-size:10pt}h1{font-size:21pt}article>aside:last-of-type{margin-bottom:14px}}article{border-top-color:#e87229}body{color:#182b3a;background:#e8edf0}header,footer,h2 span,li::marker,b,a{color:#a74309}aside{background:#fff5ea;border-color:#e4752c}th{color:#203344;background:#eaf0f4}kbd{border-color:#c9d5dd}h1{color:#112337}header,footer,td,th{border-color:#d5dde3}@media print{body{background:white}article{height:266mm;position:relative}footer{position:absolute;bottom:0;width:100%}nav{display:none}#help p{margin-bottom:9px}} </style>
 <main>
 <article id="install">
-<header><span>RHINE LAB　/　MUSIC ARCHIVE</span><span>0.2.9　·　R17</span></header>
+<header><span>RHINE LAB　/　MUSIC ARCHIVE</span><span>R19　/　SHELF HQ PACE HD</span></header>
 <h1>莱茵生命 · 通用完整版使用说明书</h1>
 
 <p>Twilight Echo 1.3.1　·　莱茵生命 0.2.9　·　Windows 64 位</p>
-<nav><a href="#install">安装与卸载</a><a href="#library">通用分类</a><a href="#controls">键盘与手柄</a><a href="#speed">性能测试</a></nav>
-<aside><b>只需一个 EXE。</b> 安装程序已包含播放器、音频引擎、R17 通用版插件与加歌工具。无需另装 Node.js、Python 或下载插件。请自行准备本地音乐文件。</aside>
+<nav><a href="#install">安装与卸载</a><a href="#playback">播放与返回</a><a href="#library">通用分类</a><a href="#controls">键盘与手柄</a><a href="#speed">性能测试</a><a href="#help">排查与恢复</a></nav><p style="font-size:9.5pt;color:#536575">播放与分类 02–03　／　快捷键 04　／　画质与基准测试 05–08　／　研究室 09–11　／　排查与恢复 12</p>
+<aside><b>Shelf HQ Pace HD 版只需一个 EXE。</b> 安装程序已包含播放器、音频引擎、R19 通用版插件、研究室与加歌工具。无需另装 Node.js、Python 或下载插件。请自行准备本地音乐文件。</aside>
 <section><h2><span>01</span>从安装到播放第一首歌</h2>
 <ol><li>如果电脑上已有 Twilight Echo，先从系统托盘完全退出。安装会覆盖同路径下的播放器与同版本插件，想保留原先的修改版时请先备份。</li>
-<li>双击文件名以 <code>R17-Universal-x64.exe</code> 结尾的安装程序，按中文向导继续。首次安装建议使用默认位置。完成后启动播放器。</li>
-<li>在播放器的音乐库设置中添加自己的音乐文件夹，等待扫描完成。打开“莱茵生命”，首次加载玻璃材质与专辑封面可能需要一些时间。</li>
-<li>用 ↑ ↓ 浏览专辑，按 Enter 打开专辑，选择一首歌播放。按 Esc 可直接定位当前播放歌曲的歌词。</li></ol></section>
+<li>双击文件名以 <code>Shelf-HQ-Pace-HD.exe</code> 结尾的安装程序，欢迎页可运行基准测试（见第 8 页），也可跳过。完成后启动播放器。</li>
+<li>在播放器的音乐库设置中添加自己的音乐文件夹，等待扫描完成。若未自动进入专辑架，请在插件列表中启用“莱茵生命”。首次加载玻璃材质与专辑封面可能需要一些时间。</li>
+<li>用 ↑ ↓ 浏览专辑，按 Enter 打开专辑，选择一首歌播放。如果还在开屏动画中，可按 Enter 或 Esc 跳过动画，曲库加载仍需完成。</li></ol></section>
 <section><h2><span>02</span>按需选择附加功能</h2>
 <table><tr><th>功能</th><th>使用方法</th></tr>
-<tr><td>一键加歌</td><td>将普通音频文件拖到快捷方式上，或双击进行整机扫描。工具可联网匹配歌曲资料与歌词。把窗口提示的 Converted 目录添加到音乐库。只想播放原文件时，直接添加原文件夹即可。</td></tr>
+<tr><td>一键加歌</td><td>将普通音频文件拖到快捷方式上，或双击进行整机扫描。工具可联网匹配歌曲资料与歌词。把 Converted 添加到音乐库。重复副本可在开始菜单「Twilight Echo → 曲库整理与恢复」中核对。只想播放原文件时，直接添加原文件夹即可。</td></tr>
 <tr><td>自动扫描</td><td>默认关闭。勾选后，从桌面快捷方式启动时会扫描本机音乐并尝试联网补充资料。</td></tr>
 <tr><td>音量守卫</td><td>默认关闭。勾选后随 Windows 登录运行，用于记住播放器的音量。</td></tr></table></section>
 <section><h2><span>03</span>常见问题与卸载</h2>
 <p><b>没有显示专辑？</b> 检查音乐库文件夹是否可访问，重新扫描。若未显示专辑架，请在播放器中检查莱茵生命插件的启用状态。</p>
 <p>卸载前退出播放器，打开 Windows 设置中的“应用 → 已安装的应用”，找到 Twilight Echo 通用完整版并选择卸载。卸载不会自动恢复先前的播放器版本。</p></section>
-<footer><span>INSTALLATION</span><span>01 / 03</span></footer></article>
-<article id="library"><header><span>RHINE LAB　/　LIBRARY</span><span>R17　·　UNIVERSAL</span></header>
+<footer><span>INSTALLATION</span><span>01 / 12</span></footer></article>
+<article id="playback">
+<header><span>RHINE LAB　/　PLAYBACK</span><span>R19　/　SHELF HQ PACE HD</span></header>
+<h1>从专辑架到歌词页</h1>
+<aside><b>想边听边逛？</b> 播放一首歌，再把玻璃片向下拉回专辑架。默认每张专辑只显示一次，快速翻动时标题会临时显示为单行，停下后恢复完整排版。从星图选歌也会按原图与设备预算恢复清晰封面。想回到正在听的那首歌，按 <kbd>Esc</kbd>。</aside>
+<section><h2><span>01</span>打开专辑与返回</h2>
+<table><tr><th>想做什么</th><th>操作</th></tr>
+<tr><td>先看歌单</td><td>在专辑架上选中封面，按 <kbd>Enter</kbd> 打开详情。点击歌名播放。</td></tr>
+<tr><td>直接播放</td><td>双击高亮的玻璃封面。选中另一张专辑时从首曲开播。双击当前播放所属的专辑只打开页面，保留进度和暂停状态。</td></tr>
+<tr><td>下拉返回</td><td>等玻璃片完全抽出，在玻璃片上按住鼠标左键，向正下方拖动。看到“松开返回专辑架”再松手。斜向拖动可能会变成旋转。</td></tr>
+<tr><td>回到当前歌词</td><td>浏览其他封面时按 <kbd>Esc</kbd>，定位的是此刻正在播放的歌曲。在歌词页再按一次返回专辑架。停在原位继续按键不会反复跳转。</td></tr>
+<tr><td>重听某一句</td><td>有同步歌词时，在歌词页按 <kbd>W</kbd> / <kbd>S</kbd> 上下选行，按 <kbd>Enter</kbd> 跳到这一句，也可以直接点击歌词。</td></tr></table></section>
+<section><h2><span>02</span>查看接下来要听的歌</h2>
+<p>打开“切歌预告”，点击任意有歌名的一行即可播放。选“再下一首”会跳过中间那首。“上一首”取自实际听过的另一首歌，单纯浏览封面不会写入历史。</p>
+<p>可选歌曲很少时，上一首和下一首可能相同。如果队列在点击前发生变化，请等预告刷新后再选。</p></section>
+<section><h2><span>03</span>播完为什么停了？</h2>
+<ol><li>查看“队列结束后停止”是否开启。若想连续听，先关闭它，再选择顺序或随机播放。</li>
+<li>检查睡眠定时器。按分钟计时会在设定时间到达时停止，按曲目或队列计时则在对应结尾停止。只反复播放同一首时，检查是否开启了单曲循环。</li>
+<li>确认曲库里还有能播放的其他歌曲。尝试点击预告中的下一首，检查音乐所在的移动硬盘或网络目录是否可访问。</li></ol></section>
+<footer><span>PLAYBACK</span><span>02 / 12</span></footer></article>
+<article id="library"><header><span>RHINE LAB　/　LIBRARY</span><span>R19　/　SHELF HQ PACE HD</span></header>
 <h1>让不同曲库按自己的标签分组</h1>
 <p>通用分类在本机读取播放器提供的音乐资料，以专辑为单位分组。分类过程无需联网，不会改写歌曲文件或移动文件夹。</p>
 <section><h2><span>01</span>选择分类来源</h2>
@@ -37,29 +56,120 @@
 <li><b>合并常见别名。</b> 例如 Jazz、ジャズ、爵士乐归入“爵士”。系统保留能识别为有效标签的小众流派名称。</li>
 <li><b>比较专辑与曲目标签。</b> 每首歌的每种流派计两分，专辑的每种流派计一分。得分最高的流派成为专辑主分类，同分时取最先出现的标签。</li>
 <li><b>补充缺失信息。</b> 没有可用标签时，先看标题是否明确标示原声。否则，若同一歌手至少有两张已分类专辑且分类一致，就沿用该分类。</li>
-<li><b>保留不确定项。</b> 仍无法归类时，优先按发行年代分组，连年份也缺失时显示“未标注流派”。</li>
+<li><b>保留不确定项。</b> 仍无法归类时，按发行年代分组。专辑较少的年代会与相邻年代合并，连年份也缺失时显示“未标注流派”。</li>
 </ol>
 <aside><b>为什么有的专辑分错了？</b>　分类依赖标签，不分析音频波形。先检查歌曲的流派、歌手与年份，修正后重新扫描曲库。若想自行决定分类，切回本地自定义规则。</aside></section>
-<section><h2><span>03</span>快速检查</h2><p>例如，两首曲目标为 Jazz，一首标为 Rock，专辑没有其他标签时，将归入爵士。切换分类仅改变展示方式。</p></section><footer><span>OFFLINE CLASSIFICATION</span><span>02 / 03</span></footer></article>
-<article id="controls"><header><span>RHINE LAB　/　CONTROLS</span><span>R17　·　UNIVERSAL</span></header>
+<section><h2><span>03</span>快速检查</h2><p>例如，两首曲目标为 Jazz，一首标为 Rock，专辑没有其他标签时，将归入爵士。切换分类仅改变展示方式。</p></section><aside><b>找不到刚添加的歌？</b> 先在音乐库搜索歌名，确认已扫描到歌曲。再按歌手或专辑名浏览，排除流派分组的影响。如果歌曲依然缺失，检查添加的文件夹和音频文件能否正常打开。</aside><footer><span>OFFLINE CLASSIFICATION</span><span>03 / 12</span></footer></article>
+<article id="controls"><header><span>RHINE LAB　/　CONTROLS</span><span>R19　/　SHELF HQ PACE HD</span></header>
 <h1>浏览、播放与手柄操作</h1>
 <p>连接支持标准映射的手柄，切到播放器窗口，按任意键并松开。按视图键可查看手柄说明。详情页支持记忆每张专辑的浏览位置，提示条在约 3.4 秒无操作后自动淡出。支持震动的设备在翻专辑或跨盘切歌时会轻震，开启减少动态效果后关闭。</p>
 <table><thead><tr><th>操作</th><th>键盘或界面</th><th>手柄</th></tr></thead><tbody>
-<tr><td>翻专辑 / 选曲目</td><td>专辑架按 ↑ ↓ 或 W / S</td><td>左摇杆或十字键上下，持续推住加速；歌单第 1 首再上推切到顶部「歌单 / 专辑介绍」栏目</td></tr>
+<tr><td>翻专辑 / 选曲目</td><td>专辑架按 ↑ ↓ 或 W / S</td><td>左摇杆或十字键上下，持续推住加速，歌单第 1 首再上推切到顶部「歌单 / 专辑介绍」栏目</td></tr>
 <tr><td>切换区域 / 栏目</td><td>Enter 打开专辑，Tab 栏用 ← →</td><td>左摇杆或十字键左右，在专辑架、曲目、歌词与详情顶部栏目间切换</td></tr>
 <tr><td>切换分类 / 换专辑</td><td>专辑架按 ← → 或 A / D</td><td>LB / RB（专辑架切分类，详情页切上一张 / 下一张专辑）</td></tr>
 <tr><td>确认</td><td>Enter 或点击曲目</td><td>A 打开专辑、播放所选曲目、跳到选中歌词</td></tr>
-<tr><td>播放 / 暂停</td><td>点击播放或暂停按钮</td><td>X 在架上播放高亮专辑；详情页无曲目时直接播选中曲，已在播放时暂停/继续</td></tr>
+<tr><td>播放 / 暂停</td><td>点击播放或暂停按钮</td><td>X 在架上播放高亮的其他专辑。播放中暂停，再按继续</td></tr>
 <tr><td>上一首 / 下一首</td><td>歌词或详情页按 A / D</td><td>短按 LT / RT，松开切歌</td></tr>
 <tr><td>快退 / 快进</td><td>拖动歌词页进度条</td><td>按住 LT / RT 约 0.4 秒，首次跳 5 秒，继续按住每次跳 2 秒</td></tr>
-<tr><td>定位当前歌曲</td><td>Esc 打开歌词</td><td>Y 打开或重新跟随当前歌词；详情页按下 RS 直接定位当前播放曲目</td></tr>
-<tr><td>快速浏览 / 变速选曲</td><td>滚轮或 W / S</td><td>右摇杆上下在专辑架快翻、在歌单按推幅变速选曲（同步移动光标）、在简介与歌词页平滑滚动；按下 RS 居中</td></tr>
+<tr><td>定位当前歌曲</td><td>Esc 打开歌词</td><td>Y 打开或重新跟随当前歌词。详情页按下 RS 直接定位当前播放曲目</td></tr>
+<tr><td>快速浏览 / 变速选曲</td><td>歌词页用 W / S</td><td>右摇杆上下在专辑架快翻、在歌单按推幅变速选曲（同步移动光标）、在简介与歌词页平滑滚动。按下 RS 居中</td></tr>
 <tr><td>返回 / 关浮层</td><td>点击返回按钮</td><td>B</td></tr>
 <tr><td>手柄说明 / 快捷菜单</td><td>使用界面按钮</td><td>View 显示或收起说明，Menu 打开设置、排序和搜索</td></tr></tbody></table>
-<section><h2><span>01</span>切歌预告</h2><p>点击“上一首”“下一首”或“再下一首”可直接播放该曲目。“上一首”记录最近实际播放过的另一首歌，浏览封面不会写入历史。返回上一首后，播放器会尽量避免立即折返。队列只有两首歌或可选范围受限时，前后预告仍可能相同。</p></section>
-<section id="speed"><h2><span>02</span>调整画质并检查流畅度</h2>
-<p>画质设置中的“运动分辨率”默认固定为 75%。如果切换时掉帧，可尝试 55%–85% 自适应。停稳后恢复原画质，此设置只影响播放器中的三维场景。</p>
+<section id="speed"><h2><span>01</span>调整画质并检查流畅度</h2>
+<p>画质设置中的“渲染调节”默认采用智能均衡。想查看当前倍率或固定画质，请参阅第 5 页。</p>
 <p>点击底部“连切测试”或按 <code>F8</code>。程序支持在多专辑架上模拟手柄连切，也支持在详情页多曲歌单中模拟右摇杆快速浏览 10 秒（曲目不足 20 首时自动生成 60 首临时测试歌单并在结束后还原）。测试不切歌，按键或点击其他位置可中止。</p>
-<small>结果格式示例：<code>R17 RS60 ... FPS · P95 ... · MAX ... ms · &gt;25 ...</code>。FPS 越接近 60 越好；P95 表示 95% 的帧耗时不超过该值，MAX 表示最慢一帧的耗时，两者单位均为毫秒。</small></section>
-<footer><span>CONTROLS &amp; PERFORMANCE</span><span>03 / 03</span></footer></article>
-</main></html>
+<small>测试结果可能沿用 R17 标识，例如 <code>R17 RS60 ... FPS · P95 ... · MAX ... ms · &gt;25 ...</code>。FPS 越接近 60 越好。P95 表示 95% 的帧耗时不超过该值，MAX 表示最慢一帧的耗时，两者单位均为毫秒。</small></section>
+<footer><span>CONTROLS &amp; PERFORMANCE</span><span>04 / 12</span></footer></article>
+<article id="balance"><header><span>RHINE LAB　/　RENDERING</span><span>R19　/　SHELF HQ PACE HD</span></header>
+<h1>让专辑架随负载调整清晰度</h1>
+<p>打开画质设置，找到「渲染调节」。这里显示静止、动态和连切时使用的倍率。新安装默认启用智能均衡，升级时保留已有选择。</p>
+<section><h2><span>01</span>选择调节方式</h2>
+<table><thead><tr><th>模式</th><th>使用场景</th></tr></thead><tbody>
+<tr><td>智能均衡</td><td>边听歌边办公或玩游戏。负载升高时降低三维场景的渲染倍率，连续流畅约 3 秒后回升一档。</td></tr>
+<tr><td>固定动态 75%</td><td>希望清晰度可预测。静止 100%，动态 75%，快速连切 55%。</td></tr>
+<tr><td>仅动态自适应</td><td>希望停稳时保持 100%。普通动态在 55% 至 85% 间调整，快速连切为 55%。</td></tr>
+</tbody></table></section>
+<section><h2><span>02</span>如何读懂倍率</h2>
+<p>每次进入专辑架时，程序根据可用的处理器线程数、内存档位、显卡能力与渲染像素量选择起始画质。运行中参考帧间隔、绘制耗时，以及环境允许读取的 CPU 压力和 GPU 绘制时间。它们不能代表整机占用百分比。</p>
+<p>系统提供 7 个设备档位，每档有 5 种负载状态。详见第 6 页。倍率相对于基础渲染尺寸，例如 75% 表示宽高各缩至原来的四分之三。系统显示分辨率和音乐音质不变。</p>
+<aside><b>切换后短暂变柔和是正常现象。</b> 如果停稳后仍想看原始细节，请选「仅动态自适应」。实际帧率取决于设备、驱动和同时运行的程序。</aside></section>
+<section><h2><span>03</span>查看播放信号</h2><p>从顶部打开工作台，进入 DSP 区域查看音频处理状态。画质调节只影响三维场景，不会改写 DSP 参数。</p></section>
+<footer><span>MEMORY RENDERING</span><span>05 / 12</span></footer></article><article id="profiles"><header><span>RHINE LAB　/　PROFILES</span><span>R19　/　SHELF HQ PACE HD</span></header><h1>查找设备档位与实时倍率</h1><p>每格依次为静止 / 动态 / 连切，单位为 %。线程数只决定初始上限。内存档位 ≤ 2 GB 时最高 P2，≤ 4 GB 时最高 P4。最大纹理边长 ≤ 8192 时最高 P3，多个上限取最低值。</p><style>#profiles :is(td,th){font-size:11px;padding:7px 3px;white-space:nowrap;width:auto}</style><table><thead><tr><th>档位</th><th>逻辑线程</th><th>均衡</th><th>动态减载</th><th>静止减载</th><th>双降</th><th>优先流畅</th></tr></thead><tbody><tr id="p1"><td>P1</td><td>1–3</td><td>100 / 62 / 45</td><td>100 / 45 / 45</td><td>62 / 62 / 45</td><td>62 / 45 / 45</td><td>45 / 45 / 45</td></tr><tr id="p2"><td>P2</td><td>4–5</td><td>100 / 67 / 49</td><td>100 / 49 / 49</td><td>67 / 67 / 49</td><td>67 / 49 / 49</td><td>49 / 49 / 49</td></tr><tr id="p3"><td>P3</td><td>6–7</td><td>100 / 72 / 53</td><td>100 / 53 / 53</td><td>72 / 72 / 53</td><td>72 / 53 / 53</td><td>53 / 53 / 53</td></tr><tr id="p4"><td>P4</td><td>8–11</td><td>100 / 77 / 57</td><td>100 / 57 / 57</td><td>77 / 77 / 57</td><td>77 / 57 / 57</td><td>57 / 57 / 57</td></tr><tr id="p5"><td>P5</td><td>12–15</td><td>100 / 82 / 61</td><td>100 / 61 / 61</td><td>82 / 82 / 61</td><td>82 / 61 / 61</td><td>61 / 61 / 61</td></tr><tr id="p6"><td>P6</td><td>16–19</td><td>100 / 87 / 65</td><td>100 / 65 / 65</td><td>87 / 87 / 65</td><td>87 / 65 / 65</td><td>65 / 65 / 65</td></tr><tr id="p7"><td>P7</td><td>≥20</td><td>100 / 92 / 69</td><td>100 / 69 / 69</td><td>92 / 92 / 69</td><td>92 / 69 / 69</td><td>69 / 69 / 69</td></tr></tbody></table><section><h2><span>01</span>窗口与设备</h2><p>基础渲染像素数超过 240 万、420 万、650 万时，分别下调 1、2、3 档，最低 P1。首次进入时 P1 从双降起步，P2 从静止减载起步，P3 以上从均衡起步。</p><p>例如 12 线程、内存档位 8 GB、最大纹理边长 16384 的设备在 1080p 为 P5，在 1440p 为 P4，在 4K 因像素上限为 P3。窗口改变后重新计算，已有的负载保护可能暂时保留。</p></section><section><h2><span>02</span>实时判断</h2><p>每约 0.75 秒评估一次。平均帧间隔超过 18.5 毫秒时，优先降低当前主要场景。达到 23 毫秒时至少双降，达到 32 毫秒时优先流畅。持续慢帧、绘制耗时和 CPU 压力也会触发降档。连续 4 个窗口表现良好后回升一级。</p><aside>在播放器安装目录中打开文件名含「渲染档位模拟」的 HTML 文件，可自行组合设备与窗口参数。此表展示策略值，实际帧率取决于运行环境。</aside></section><footer><span>DEVICE PROFILES</span><span>06 / 12</span></footer></article><article id="memory"><header><span>RHINE LAB　/　RESOURCES</span><span>R19　/　SHELF HQ PACE HD</span></header>
+<h1>降低内存与显存占用</h1>
+<p>打开画质设置中的「内存与显存」。默认使用自动预算。如果游戏或其他软件运行时出现卡顿，选择「省内存」并重启播放器。即使电脑配置很高，也可以主动使用这一档。</p>
+<section><h2><span>01</span>资源上限</h2>
+<table><thead><tr><th>预算</th><th>图集每份</th><th>解码缓存</th><th>预览 / 高清预取</th><th>三维基础像素</th></tr></thead>
+<tbody><tr><td>节省</td><td>12 MiB</td><td>12 MiB</td><td>4 / 0 张</td><td>207.36 万</td></tr>
+<tr><td>常规</td><td>24 MiB</td><td>24 MiB</td><td>9 / 1 张</td><td>368.64 万</td></tr>
+<tr><td>宽裕</td><td>48 MiB</td><td>40 MiB</td><td>14 / 2 张</td><td>622.08 万</td></tr></tbody></table>
+<p>内存档位不超过 4 GB、最大纹理边长不超过 8192 或手动选择省内存时，使用节省档。其余设备在内存档位达到 8 GB 时用宽裕档，读不到内存档位时用常规档。基础像素上限先于第 6 页的倍率计算生效。</p></section>
+<section><h2><span>02</span>压力与回收</h2>
+<p>智能均衡进入双降或优先流畅时，或浏览器报告的脚本堆使用率达到 78% 时，解码缓存预算减半，只保留最多 2 张预览，暂停高清邻近预取。脚本堆压力需回落至 62% 及以下才会解除。</p>
+<p>页面进入隐藏状态时清理预览和邻近预取，解码上限按三档分别降至 4、9、16 MiB。返回后按需重新加载。节省模式可能降低远处封面细节，并增加回看时的加载次数。</p></section>
+<aside><b>如何看待这些数字</b>　图集按单份 RGBA 像素估算，画布和显卡纹理可能各占一份。解码值按像素估算。渲染缓冲、驱动、音频引擎与其他应用另计。插件无法读取整机剩余显存。</aside>
+<footer><span>MEMORY &amp; GPU</span><span>07 / 12</span></footer></article> <article><header><span>RHINE LAB　/　SYSTEM BENCHMARK</span><span>R19　/　SHELF HQ PACE HD</span></header>
+<h1>安装前，先试试电脑的表现</h1>
+<p>在欢迎页选择「运行设备基准测试」。检测先采集一次系统负载，再用 Direct3D 11 离屏绘制 1920 × 1080 多层玻璃场景。测试不播放音乐，也不会上传结果。</p>
+<section><h2><span>01</span>看懂四块仪表</h2>
+<table><thead><tr><th>仪表</th><th>读数含义</th></tr></thead><tbody>
+<tr><td>CPU</td><td>处理器名称、逻辑线程数和采样期间的系统繁忙比例。</td></tr>
+<tr><td>GPU</td><td>测试所用显卡及最忙引擎的占用。多显卡设备可对照显卡名称。</td></tr>
+<tr><td>RAM</td><td>系统已用与可用总物理内存。后台应用会影响读数。</td></tr>
+<tr><td>VRAM</td><td>同一张显卡的专用显存使用量和容量，旁边单列共享内存。驱动缺少数据时显示不可用。</td></tr>
+</tbody></table></section>
+<section><h2><span>02</span>决定是否采用推荐</h2>
+<p>中位耗时表示典型一帧所需时间。P95 越低，较慢的帧通常也越快。场景不含完整曲库、音频和界面，结果无法直接换算为播放器帧率。若后台有重任务，建议关闭后再测一次。</p>
+<p>点击「采用推荐并返回」，确认欢迎页已勾选推荐设置。程序会保存画质上限、内存预算和首次启动保护级别。硬件型号、占用读数与原始采样不会写进播放器。第 6 页和模拟器显示基础档位，采用推荐时再受测试上限约束。</p>
+<aside>欢迎页取消勾选或直接跳过，将使用自动调节。安装后也可在画质设置中把「安装基准测试」改为「仅运行时调节」，重启生效。已有的手动倍率和省内存设置仍会保留。</aside></section>
+<section><h2><span>03</span>遇到检测问题</h2><p>需要 Windows 的 .NET Framework 4.x 与 Direct3D 11。设备不支持、驱动缺失或检测超时时，可直接跳过。无需安装额外的监控服务。</p></section>
+<footer><span>DEVICE PROFILE</span><span>08 / 12</span></footer></article><article><header><span>RHINE LAB　/　SIGNAL &amp; OUTPUT</span><span>R19　/　SHELF HQ PACE HD</span></header><h1>研究室 · 音频与设备</h1>
+<p>从上方工作台点击「研究室」，或按 <code>F9</code> 打开。按 <code>Esc</code> 关闭。研究室和 DSP 是两个入口，DSP 页继续提供实时参数控制。</p>
+<section><h2><span>01</span>确认曲目与检测样本</h2>
+<p>「音频体检」左侧来自宿主当前播放曲目的元数据，右侧是手动选择的本地文件。两者可能不同，分析前请核对文件名。选取文件不会替换正在播放的歌曲。</p>
+<p>支持当前解码器可读的单声道和立体声音频。单个文件不超过 96 MiB，时长为 0.1 秒至 6 分钟。分析会临时占用解码内存。完成后可以切换波形与抽样频谱，再选一个文件对比上一次的响度和真峰值。</p>
+<table><thead><tr><th>指标</th><th>如何理解</th></tr></thead><tbody>
+<tr><td>LUFS</td><td>基于 48 kHz 解码样本、K 加权和门限估算的综合响度。</td></tr>
+<tr><td>dBFS / dBTP</td><td>分别表示采样峰值与插值峰值估算。接近或超过满幅时可检查削波风险。</td></tr>
+<tr><td>峰均比与声道差</td><td>比较峰值与均方根电平，并观察左右声道相对强度。</td></tr>
+<tr><td>频谱</td><td>从全曲抽取多个时间窗，显示频率分布。无法据此确定音源是否经过有损转码。</td></tr>
+</tbody></table></section>
+<section><h2><span>02</span>为不同耳机保存档案</h2>
+<p>在「声音与设备」中调好参数，再进入「设备档案」，输入名称并保存。记录 EQ、响度归一化、交叉馈送等处理参数、当前音量上限和环境光开关。切换档案会修改播放器中的相应设置，建议先保存原配置。</p>
+<aside>自动匹配默认关闭。打开后按输出后端和设备 ID 识别，使用最近保存的匹配档案。系统默认输出和模拟耳机接口可能共用 ID，此时建议手动选择。档案不会主动提高音量。</aside></section><footer><span>RESEARCH ARCHIVE</span><span>09 / 12</span></footer></article><article><header><span>RHINE LAB　/　SLEEVE &amp; AMBIENT</span><span>R19　/　SHELF HQ PACE HD</span></header><h1>唱片翻面、环境光与待机</h1>
+<section><h2><span>01</span>翻看唱片</h2>
+<p>在专辑详情页，沿玻璃片水平拖过窗口宽度的约八分之一，或者按 <code>F</code>。研究室将展开可翻转的唱片卡，显示曲目、总时长和可用的发行信息。横滑卡片或点「翻转唱片」返回正面。点曲目可播放，选择正在播放的同一首不会从头重播。原有向下滑动返回专辑架的操作仍可使用。</p>
+</section><section><h2><span>02</span>设置环境光</h2>
+<p>「环境与待机」默认启用封面取色。音乐播放时边缘光缓慢呼吸，暂停时停止运动。取不到颜色时使用暖橙色。开启减少动态效果可抑制呼吸运动。</p>
+<p>需要节奏联动时，在音频体检里选择正在播放的同一首歌。两者时长相差不到 2 秒时可以手动绑定。请先核对版本，程序按播放位置查找本次分析的能量变化。清除结果、分析另一文件或退出后解除绑定。</p>
+</section><section><h2><span>03</span>把播放器放在副屏</h2>
+<p>将播放器窗口拖到目标屏幕，按 <code>F10</code> 进入沉浸展示。可点全屏或打开宿主的独立歌词窗口。滚动歌词取自当前曲目的时间标签。无同步歌词时仍显示封面、音频规格和进度。自动待机默认关闭，可在播放中闲置 30 秒、1 分钟、3 分钟或 10 分钟后进入，移动鼠标即可返回。</p>
+<table><thead><tr><th>手柄按键</th><th>研究室内操作</th></tr></thead><tbody>
+<tr><td>按下左摇杆 LS</td><td>专辑详情页打开唱片，在唱片页翻面。</td></tr>
+<tr><td>LB / RB</td><td>切换研究页签。在沉浸展示中切换上一首 / 下一首。</td></tr>
+<tr><td>十字键、A、B</td><td>依次移动焦点，确认或返回。沉浸展示中按 X 播放或暂停。</td></tr>
+</tbody></table></section><footer><span>RESEARCH ARCHIVE</span><span>10 / 12</span></footer></article><article><header><span>RHINE LAB　/　ATLAS &amp; HISTORY</span><span>R19　/　SHELF HQ PACE HD</span></header><h1>音乐星图与聆听档案</h1>
+<section><h2><span>01</span>探索音乐星图</h2>
+<p>每一颗星代表一首歌，按曲库分类聚合成星团。听得多的星点更大，近期听过的更亮。拖动旋转，滚轮缩放。远看时点击星点，放大到 4 倍或 6 倍后直接点击歌名框选曲，再在右侧确认播放。点击「同类型」等关系标签可跳到关联歌曲。</p>
+<p>搜索框支持曲名、艺人、专辑和流派。大型曲库常驻显示最多 4,800 颗星，搜索会查找完整列表。星点位置仅作浏览，不能用于判断音频相似度。</p>
+</section><section><h2><span>02</span>查看或导出研究报告</h2>
+<p>「研究报告」显示总时长、收听天数、近 30 天趋势和常听曲目。优先读取宿主的逐日统计。如果没有宿主数据，会改用本地日志。夜间比例取自新版日志，按 23 时至次日 6 时估算。</p>
+<p>选择「导出报告」请求宿主保存文本，或生成分享卡。若系统不允许复制图片，可截图保存。报告可能包含私人听歌记录，分享前请核对。</p>
+</section><section><h2><span>03</span>时间胶囊与隐藏成就</h2>
+<p>「时间胶囊」提供去年今天、一个月前的深夜、曾经循环、遗忘的收藏、半年未听的专辑和最近播放。点按曲目即可收听。新安装的时间类列表需积累记录后才能使用。宿主统计中同名且同艺人的多个版本不会自动合并到任意一首。</p>
+<aside>本地日志和成就记录默认开启，通知默认关闭。日志仅在本机保存最近 5,000 条曲目日记录，可单独关闭或清空。成就也可关闭和清空。清理本地记录不会删除宿主的收听统计。</aside></section><footer><span>RESEARCH ARCHIVE</span><span>11 / 12</span></footer></article><article id="help"><header><span>RHINE LAB　/　SUPPORT</span><span>R19　/　SHELF HQ PACE HD</span></header>
+<h1>重复封面、画质与曲库恢复</h1>
+<aside><b>先确认重复的是画面还是文件。</b> 同一张专辑里的多首歌通常共用封面。先打开专辑核对曲目，再检查文件路径，避免移走想保留的版本。</aside>
+<h2><span>01</span>看到一排相同的封面</h2>
+<table><tr><th>看到的现象</th><th>建议操作</th></tr>
+<tr><td>同一专辑反复出现</td><td>在音乐库设置里找到「专辑列显示方式」，选择「真实专辑列」。每张专辑只排列一次，小分类会留出空白。「填充画面」会循环铺图。</td></tr>
+<tr><td>同名歌曲有多条记录</td><td>检查是否同时添加了原始下载目录和 Converted。若只想保留一套索引，先调整音乐库的扫描范围，再重新扫描。</td></tr>
+<tr><td>歌曲与封面不符</td><td>试听并核对专辑名、歌手、年份和内嵌封面。现场版、混音版与录音室版可能同名，请分别保留。修改错误标签后重新扫描。</td></tr></table>
+<h2><span>02</span>检查副本或恢复上次移出的音频</h2>
+<ol><li>等待一键加歌结束，从系统托盘完全退出播放器。打开 Windows 开始菜单中的「Twilight Echo → 曲库整理与恢复」。</li>
+<li>输入 <kbd>1</kbd> 检查重复，按提示选择要检查的目录。逐项核对保留路径和副本路径，输入要移出的编号，多个编号用空格分隔。直接回车可取消。</li>
+<li>如果移错了，重新打开工具，输入 <kbd>2</kbd>，选择同一目录，恢复最近一次移出的音频。完成后启动播放器，重新扫描本地曲库。</li></ol>
+<p><b>移出前请留意歌单。</b> 引用旧路径的歌单可能无法播放。歌词与图片保留在原位置，请保留备份目录和恢复清单。</p>
+<h2><span>03</span>翻动时发糊或有停顿</h2>
+<p>快速翻动时先看预览，停稳后再判断清晰度。若仍模糊，检查原始封面分辨率，以及「画质设置 → 渲染调节」中的静止倍率。希望静止保持 100% 时，可选「仅动态自适应」。</p>
+<p>在专辑架按 <kbd>F8</kbd> 做连切测试。60 帧对应每帧约 16.7 毫秒。平均帧率接近 60 但仍能感到跳动时，记录 P95、MAX 和超过 25 毫秒的帧数。对照第 5 至 7 页调整设置，每次只改一项再复测。</p>
+<footer><span>TROUBLESHOOTING</span><span>12 / 12</span></footer></article></main></html>
