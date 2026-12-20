@@ -56,7 +56,7 @@ function base(buf){
  edit(6751,6844,String.raw`
  const prev=ui.sample;
  ui.sample={id,ct:st.currentTime,dur:st.duration,state:st.transport,rev};
- if(prev&&prev.rev===rev&&prev.id===id&&prev.state==="playing"&&
+ if(prev&&id!=null&&Number.isFinite(prev.dur)&&Number.isFinite(prev.ct)&&prev.rev===rev&&prev.id===id&&prev.state==="playing"&&
    ["idle","ended","stopped"].includes(st.transport)&&prev.dur>0&&
    prev.ct>=prev.dur-Math.min(2,prev.dur*.1))return transport.end(id);
  }).catch(()=>{}).finally(()=>{polling=false});
@@ -73,7 +73,7 @@ function base(buf){
  let timer;
  function schedule(){
    clearTimeout(timer);
-   if(!root.isConnected)return;
+   if(!root.isConnected||rhineLife.signal.aborted)return;
    tick(modeBtn,stopBtn);
    timer=setTimeout(schedule,document.hidden?1200:ui.sample?.state==="playing"?400:950);
  }
@@ -140,11 +140,19 @@ function fromR8(buf){
 
 function handOffCover(mesh,slot,record){
  if(!record||this.selectedKey===undefined||record!==this.selectedRecord||this.selectedKey!==this.recordKey(record))return false;
- const prior={canvas:this.selectedCanvas,texture:this.selectedTexture,reveal:this.selectedReveal,material:this.selected.material};
+ const prior={canvas:this.selectedCanvas,texture:this.selectedTexture};
+ // Reveal shaders close over their original material. Preserve both bindings.
+ slot.reveal.copyFrom(this.selectedReveal,prior.texture.anisotropy);
+ this.selectedReveal.reset();
+ for(const tex of [prior.texture,slot.texture]){
+  const key=tex.rhinePreview?.record;
+  if(this.printPool?.get(key)?.texture===tex)this.printPool.delete(key);
+  delete tex.rhinePreview
+ }
  this.selectedCanvas=slot.canvas;
  this.selectedTexture=slot.texture;
- this.selectedReveal=slot.reveal;
- this.selected.material=mesh.material;
+ this.selected.material.map=slot.texture;
+ this.selectedReveal.original.value=slot.texture;
  this.selectedTexture.anisotropy=prior.texture.anisotropy;
  this.selectedTexture.userData.maxAnisotropy=16;
  this.selectedKey=undefined;
@@ -153,8 +161,8 @@ function handOffCover(mesh,slot,record){
  slot.record=record;
  slot.canvas=prior.canvas;
  slot.texture=prior.texture;
- slot.reveal=prior.reveal;
- mesh.material=prior.material;
+ mesh.material.map=prior.texture;
+ if(!slot.reveal.ready)slot.reveal.original.value=prior.texture;
  mesh.userData.coverDisposed=false;
  return true;
 }
@@ -306,13 +314,16 @@ class RhineMotion {
   if(use){
    const target=o.renderer.getRenderTarget(),material=o.scene.overrideMaterial;
    try{
-    this.blur.enabled=o.bokeh.enabled;
+    this.blur.enabled=o.bokeh.enabled&&overview<.01;
+    this.blur.uniforms.maxblur.value=o.bokeh.uniforms.maxblur.value;
     this.blur.uniforms.focus.value=o.bokeh.uniforms.focus.value;
     this.blur.uniforms.aperture.value=o.bokeh.uniforms.aperture.value;
     o.camera.rhinePass=this;try{this.low.render()}finally{o.camera.rhinePass=null}this.frames++;return;
    }catch(e){o.scene.overrideMaterial=material;o.renderer.setRenderTarget(target);this.fail(e)}
   }
-  o.composer.render()
+  const enabled=o.bokeh.enabled;
+  try{if(overview>=.01)o.bokeh.enabled=false;o.composer.render()}
+  finally{o.bokeh.enabled=enabled}
  }
 }
 function fromR13(buf){
@@ -325,7 +336,7 @@ function fromR13(buf){
  edit('A.state.transmissionRenderTarget[R.id]','A.state.transmissionRenderTarget[R.rhinePass?-R.id-1:R.id]');
  edit('ze=ie.viewport||O;Pe.setSize(', 'ze=ie.viewport||O;if(ie.rhinePass)ie.rhinePass.glass=Pe;Pe.setSize(');
  const cls='class Gx{constructor(e,t){';
- edit(cls,RhineMotion.toString()+';'+cls);
+ edit(cls,RhineMotion.toString().replaceAll('\r\n','\n')+';'+cls);
  const size='const r=Zx(this.renderer,this.composer,this.container,this.quality);';
  edit(size,size+'if(Te)(this.rhineMotion??=new RhineMotion(this)).resize(r.width,r.height);');
  edit('this.composer.dispose(),this.scene.clear()','this.rhineMotion?.dispose(),this.composer.dispose(),this.scene.clear()');
@@ -339,8 +350,10 @@ function fromR13(buf){
 class MotionBudget {
  constructor(){this.scale=75;this.count=this.slow=this.fast=0}
  add(delta){
-  if(delta<5||delta>100)return;
-  if(delta>23)this.slow++;
+  if(!Number.isFinite(delta)||delta<5||delta>100)return;
+  // Judge pairs of frames to tolerate refresh quantization (e.g. 13.3 + 26.7).
+  if(this.prev!=null&&delta+this.prev>43)this.slow++;
+  this.prev=delta;
   if(++this.count<90)return;
   this.fast=this.slow<2?this.fast+1:0;
   if(this.slow>=9)this.scale=Math.max(55,this.scale-10);
@@ -487,8 +500,8 @@ function fromR14(buf){
 
  edit("await call('player.play',{id:pick.target.id","actual.hear(state);await call('player.play',{id:pick.target.id");
  edit('l.drawImage(this.selectedCanvas,0,0):Fi(s,t,','l.drawImage(this.selectedCanvas,0,0,s.width,s.height):Fi(s,t,');
- edit('this.lift.value>1e-4){const u=Te?this.copyPool.pop()', 'this.lift.value>1e-4){if(Te&&this.rhineMotion)this.rhineMotion.until=performance.now()+350;const u=Te?this.copyPool.pop()');
- edit('this.covers?.flushUploads(this.renderer,3)', 'this.rhineMotion?.active?this.covers?.flushUploads(this.renderer,1):this.covers?.flushUploads(this.renderer,3)');
+ edit('this.lift.value>1e-4){const u=Te?this.copyPool.pop()', 'this.lift.value>1e-4){const u=Te?this.copyPool.pop()');
+ edit('this.covers?.flushUploads(this.renderer,3)', 'this.covers?.flushUploads(this.renderer,this.rhineMotion?.active?2:l>.95?8:4)');
 
  // Keep atlas writes and reads in the same CPU-backed canvas. Reading a GPU
  // canvas to fill a WebGL texture can block until queued scene work finishes.
@@ -577,20 +590,37 @@ function padState(){
  const edges=['accept','back','toggle','lyrics','lane-','lane+','','','help','menu','','center'];
  let id='',armed=false,last=0,lock='',held='',since=0,due=0,right=0,retry=0;
  let trigger=0,seekAt=0,seeking=false;
+ let rest=[];
+ function axis(p,i){
+  const v=p.axes?.[i]||0;
+  if(rest[i]===-1){
+   if(Math.abs(v)<.25)rest[i]=0;
+   return 0
+  }
+  return Math.abs(v)<.18?0:v
+ }
  function reset(){armed=false;last=trigger=right=0;held=lock='';seeking=false}
  return (p,t,send,detail=false)=>{
-  if(!p?.connected||p.mapping!=='standard'){reset();id='';return}
+  if(!p?.connected||!p.buttons?.length){reset();id='';return}
   const identity=p.index+' '+p.id;
-  if(id!==identity){reset();id=identity}
+  if(id!==identity){
+   reset();id=identity;
+   rest=Array.from(p.axes||[],v=>p.mapping!=='standard'&&v<=-.98?-1:0)
+  }
   let mask=0;
   for(let i=0;i<16;i++)if(p.buttons[i]?.pressed||p.buttons[i]?.value>.65)mask|=1<<i;
-  const x=p.axes[0]||0,y=p.axes[1]||0,z=p.axes[3]||0,ax=Math.abs(x),ay=Math.abs(y);
+  const x=axis(p,0),y=axis(p,1),z=axis(p,3),ax=Math.abs(x),ay=Math.abs(y);
+  if(p.mapping!=='standard'&&p.axes?.length>=10&&p.axes[9]!==rest[9]){
+   const hat=p.axes[9];if(hat>1)rest[9]=null;const d=Math.round((hat+1)*3.5);
+   if(Number.isFinite(hat)&&d>=0&&d<=7&&Math.abs(hat-(d/3.5-1))<.035)
+    mask|=[4096,36864,32768,40960,8192,24576,16384,20480][d]
+  }
   const lt=p.buttons[6]?.value??(p.buttons[6]?.pressed?1:0),rt=p.buttons[7]?.value??(p.buttons[7]?.pressed?1:0);
-  if(!armed){armed=!mask&&Math.max(ax,ay,Math.abs(z),lt,rt)<.32;return}
+  if(!armed){armed=!mask&&Math.max(ax,ay,Math.abs(z),lt,rt)<.44;return}
   if(lt>.35&&rt>.35){reset();return}
   const pressed=mask&~last;last=mask;
   for(let i of [1,8,9,3,0,2,4,5,11])if(pressed&(1<<i)){
-   send(edges[i]);reset();return
+   send(edges[i]);return
   }
   if(!trigger&&(lt>=.62||rt>=.62)){
    trigger=lt>=.62?-1:1;seekAt=t+410;seeking=false;send('arm',trigger)
@@ -705,7 +735,7 @@ function padView(){
   el('section').scrollTop=0
  }
  el('header button').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};
- window.addEventListener('keydown',e=>{if(mode&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+ window.addEventListener('keydown',e=>{if(mode&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}},{capture:true,signal:rhineLife.signal});
  return {open,close,get mode(){return mode},hide(){root.hidden=true;close()},update(key,info,idle){
   if(root.hidden)root.hidden=false;
   if(mode)return;
@@ -720,7 +750,21 @@ function padView(){
 }
 
 function mountPad(transport){
- const poll=padState();
+ const controllers=new Map();
+ rhineCleanup(()=>{window.rhinePadTick=null;reset()});
+ function poll(p,t,send,detail){
+  if(!p){controllers.clear();return}
+  // Each device tracks its own baseline and edges. An idle virtual pad never claims focus.
+  for(const [index,c] of controllers){
+   c.poll(c.device,t,(...args)=>{
+    if(pad!==c.device&&pad?.index!==index){
+     if(seek!=null)return;
+     pad=c.device;lyric=-1;mark(null);releaseList();context=''
+    }
+    send(...args)
+   },detail)
+  }
+ }
  let panel,pad,check=0,active=false,blocked=false,chosen=null,context='',seek=null,lyric=-1,deadline=0,lastTrack,seenAlbum,albumBusy=false;
  const page=()=>Yt?'panel':Qt?'lyrics':gt.openingOrDetail?'tracks':'shelf';
  function mark(node,scroll=true){
@@ -730,7 +774,10 @@ function mountPad(transport){
  function reset(){releaseList();poll(null);seek=null;mark(null);lyric=-1;context='';panel?.hide();check=0}
  function pulse(){
   if(ee.reduced)return;
-  try{pad?.vibrationActuator?.playEffect?.('dual-rumble',{duration:15,startDelay:0,strongMagnitude:0,weakMagnitude:.11})?.catch?.(()=>{})}catch{}
+  const motor=pad?.vibrationActuator,alt=pad?.hapticActuators?.[0]||motor;
+  const fallback=()=>{try{alt?.pulse?.(.28,38)?.catch?.(()=>{})}catch{}};
+  if(!motor?.playEffect)return fallback();
+  try{motor.playEffect('dual-rumble',{duration:38,startDelay:0,strongMagnitude:.16,weakMagnitude:.32})?.catch?.(fallback)}catch{fallback()}
  }
  function follow(){lyric=-1;mark(null);M0.resumeFollow()}
  function moveLyric(d){
@@ -945,20 +992,26 @@ function mountPad(transport){
   else if(k==='scroll')turn(d*4);
   else if(k==='up'||k==='down')turn(k==='up'?-1:1)
  }
- window.addEventListener('gamepadconnected',()=>{check=0});
- window.addEventListener('gamepaddisconnected',reset);
- window.addEventListener('blur',reset);
- document.addEventListener('visibilitychange',reset);
+ window.addEventListener('gamepadconnected',()=>{check=0},{signal:rhineLife.signal});
+ window.addEventListener('gamepaddisconnected',reset,{signal:rhineLife.signal});
+ window.addEventListener('blur',reset,{signal:rhineLife.signal});
+ document.addEventListener('visibilitychange',reset,{signal:rhineLife.signal});
  return time=>{
   const replay=trial15.replay;if(pad?.id==='R17 test'&&!replay){reset();active=false;pad=null}
   if(!replay&&(blocked||time<check))return;
   if(document.hidden||!document.hasFocus()){if(active)reset();active=false;check=time+200;return}
   let pads;
   try{pads=replay?[replay]:navigator.getGamepads()}catch{blocked=true;window.rhinePadInfo='手柄接口不可用';return}
-  pad=pads[pad?.index]||Array.from(pads).find(p=>p?.connected&&p.mapping==='standard');
-  if(!pad?.connected||pad.mapping!=='standard'){if(active)reset();active=false;window.rhinePadInfo='等待手柄';check=time+750;return}
+  for(const [index,c] of controllers)if(!pads[index]?.connected||pads[index].id!==c.device.id)controllers.delete(index);
+  for(const device of pads){
+   if(!device?.connected||!device.buttons?.length)continue;
+   if(!controllers.has(device.index))controllers.set(device.index,{poll:padState()});
+   controllers.get(device.index).device=device
+  }
+  pad=controllers.get(pad?.index)?.device||controllers.values().next().value?.device;
+  if(!pad?.connected){if(active)reset();active=false;window.rhinePadInfo='等待手柄';check=time+750;return}
   if(pad.id==='R17 test'&&active&&window.rhinePadInfo!=='R17 输入回放')reset();if(!active){touched=performance.now();if(!replay)Lt('手柄已连接 · View 查看按键')}
-  active=true;window.rhinePadInfo=replay?'R17 输入回放':'手柄已连接';panel??=padView();
+  active=true;window.rhinePadInfo=replay?'R17 输入回放':'手柄已连接'+(pad.vibrationActuator||pad.hapticActuators?.length?'':' · 无震动接口');panel??=padView();
   const view=page(),album=replay&&view==='tracks'?'R17-test-list':rt[jt]?.id;
   if(lastTrack!==i0?.currentTrack?.id){
    lastTrack=i0?.currentTrack?.id;seek=null;lyric=-1;if(view==='lyrics')mark(null)
@@ -1047,38 +1100,64 @@ function sequencePatch(edit){
 function patch(buf){
  let s=fromR14(buf).toString();
  function edit(a,b){if(s.split(a).length!==2)throw Error('missing '+a);s=s.replace(a,()=>b)}
- edit('<span id="runtime-info">','<button id="rhine-bench" title="24 次专辑切换测试 · 不改变播放" style="pointer-events:auto;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid currentColor;cursor:pointer;padding:2px 4px">连切测试</button><span id="runtime-info">');
- edit('const rhineClock=pace60();',rhineTrial.toString()+';const trial15=rhineTrial();const rhineClock=pace60();');
- edit('Ta.begin(n),Je.rhineMotion','Ta.begin(n),trial15.tick(n),Je.rhineMotion');
-
+ edit('const rhineClock=pace60();','const trial15={replay:null};const rhineClock=pace60();');
  fastSwitch(s,edit);sequencePatch(edit);
  edit('function twKeyBindings() {','function twKeyBindings() {'+padState.toString()+';'+padView.toString()+';'+mountPad.toString()+';const readPad=mountPad(transport);window.rhinePadTick=n=>{try{readPad(n)}catch(err){window.rhinePadTick=null;console.warn("Gamepad",err)}};');
- edit('trial15.tick(n),Je.rhineMotion','trial15.tick(n),window.rhinePadTick?.(n),Je.rhineMotion');
+ edit('Ta.begin(n),Je.rhineMotion','Ta.begin(n),window.rhinePadTick?.(n),Je.rhineMotion');
  edit('+" ms · CPU95 "+stats.cpuP95','+" ms · "+(window.rhinePadInfo||"")+" · CPU95 "+stats.cpuP95');
- return Buffer.from(s)
+ edit('if(header)new ResizeObserver(dock).observe(header);','if(header){const observer=new ResizeObserver(dock);observer.observe(header);rhineCleanup(()=>observer.disconnect())}');
+ edit('window.addEventListener("resize",dock);','window.addEventListener("resize",dock,{signal:rhineLife.signal});');
+ edit("window.addEventListener('resize',place);","window.addEventListener('resize',place,{signal:rhineLife.signal});rhineCleanup(()=>resize.disconnect());");
+ edit('document.addEventListener("visibilitychange",schedule);','document.addEventListener("visibilitychange",schedule,{signal:rhineLife.signal});rhineCleanup(()=>clearTimeout(timer));');
+ edit('e.style.cursor=u?"pointer":"default",this.onHover?.(u?u.instanceId!==void 0?ir(this.cells[u.instanceId]):la(this.selectedSlot):null)', 'const hover=u?u.instanceId!==void 0?ir(this.cells[u.instanceId]):la(this.selectedSlot):null;if(this.rhineHover!==hover){this.rhineHover=hover;e.style.cursor=u?"pointer":"default";this.onHover?.(hover)}');
+ edit('this.onHover?.(null)','this.rhineHover=null,this.onHover?.(null)');
+ return Buffer.from(`const rhineLife=new AbortController();
+ window.__rhineR17Life?.abort();window.__rhineR17Life=rhineLife;
+ const rhineCleanup=fn=>rhineLife.signal.addEventListener('abort',fn,{once:true});
+ window.addEventListener('pagehide',e=>{if(!e.persisted)rhineLife.abort()},{signal:rhineLife.signal});
+ `+s)
 }
 
 
 module.exports=patch;
 if(require.main===module){
+ if(process.argv[2]==='test'){
+  const fixture=process.argv[3]||path.join(__dirname,'../test.mjs.original-470a7218.bak');
+  if(fs.existsSync(fixture)){
+   const output=patch(fs.readFileSync(fixture));
+   cp.execFileSync(process.execPath,['--input-type=module','--check'],{input:output});
+   console.log('Original hash, anchors and ESM OK')
+  }else if(process.argv[3])throw Error('Missing original fixture');
+  else console.log('Bundle check skipped: supply original file as second argument');
+  require('./test.cjs');process.exit(0)
+ }
+ if(!['install','restore'].includes(process.argv[2]))throw Error('Expected install, restore or test');
  const test=process.argv[3]==='test', undo=process.argv[2]==='restore';
  const file=test?'test.mjs':path.join(process.env.APPDATA,'TwilightEcho/plugins/com.twilightecho.experience.rhine-lab/0.2.9/dist/assets/music-app-2oSjUSsj.js');
  if(!test){
- const list=cp.execFileSync(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-Command',"Get-Process -ErrorAction Stop | Where-Object ProcessName -eq 'TwilightEcho' | ForEach-Object { 'TwilightEcho.exe' }"],{encoding:'utf8',windowsHide:true});
+ const list=cp.execFileSync(path.join(process.env.SystemRoot,'System32/tasklist.exe'),['/FI','IMAGENAME eq TwilightEcho.exe','/FO','CSV','/NH'],{encoding:'utf8',windowsHide:true,timeout:10000});
  if(/TwilightEcho\.exe/i.test(list))throw Error('Exit TwilightEcho first, including tray.');
  }
  const bak=file+'.original-470a7218.bak', current=fs.readFileSync(file);
  const source=fs.existsSync(bak)?fs.readFileSync(bak):current, result=patch(source);
  const desired=undo?source:result;
  if(current.equals(desired)){console.log('Already in requested state');process.exit(0)}
- if(hash(current)!=="FF31971507EE1FFF0B571EA13922D3B3AA4F892AAEA8D34278024FABF764CE8F"&&hash(current)!=="E35FDFB09A9C39AB1772AE2ECFCC4BF2B57520AA5BEFEB3DE6291B1A14109256"&&hash(current)!=="DAC105C6659935F21148909ECF1C2695EDC7D7A04219636A80B8A39AD63BD134"&&hash(current)!=="1914E923E06DB3C5ABC8D683091D7EEED3C3E419C46CE649ED367BC0054DF012"&&hash(current)!=="3EE1F64FD1291E42496499F91F72C98BB44784D40DA7CC92467C67F61BEA9AAD"&&hash(current)!=="22703496578BB4B40A230F80722B26740847CA9057E0C76C141FD9ED547152C9"&&hash(current)!=="94FD97DD8D484D2EC83985192DC5DA323F6A3163DC3F03CC705E9EB5C2969CDC"&&hash(current)!=="75C9EC998991DBD81F3BEA70B77361075AC59C9A1306842B597B02B2577C7D84"&&hash(current)!=="B9EE99F23992C9C4FA0523AD9DBA2160FEB094D1BD72E683070953184F40E185"&&hash(current)!=="A6B6EB95C12EB44451C420DFC1E5346CFF13F8895EC1FCCE9C5154269DCA4965"&&hash(current)!=="99E7E0CED945815F1475C949F0F2AC8DEA8FE929EBF47BF0F15C98A15B9DE4D3"&&hash(current)!=="8CF374D8DD1879C0F2FE4B645FD728D3402F021DE4F95D05751225795E0C600B"&&hash(current)!=="2871D916C4A748C5A64D1CB09C27775C24AAE9A3B71735BB73F5D4858B41D036"&&hash(current)!=="C4DA208E6912865825CDFE3C90C7BDA0ABB3173644B4BFF90566BADFF5A8A984"&&hash(current)!=="6829D419B45E5BB468D665561BD5D154710FEA4BC79E0340E250AC9CB68BD670"&&hash(current)!=="11183215A05A71C6B5628770FEF4AA2D91005F95176D8CB18952D20E11810916"&&hash(current)!=="1757CE0AF18B5B2ABE26208DCD18CDD75B1DF89BFC605EAE7D1219405A4D5972"&&hash(current)!=="B5346A1F84344314C482DA9DFEB29CB75890EFD57294C2ABFD8738EC7323FB93"&&hash(current)!=="E4361B3E74A23B3496BDDBD9BA872E87AC3974ACCC0A9283ACB88270EFBD9D0B"&&hash(current)!=="6298E01244AC2721E5AD43C069712DB381D2E02E3328A78241C492B258E815D7"&&hash(current)!=="9FBD34DAF6F806B2294594B50F86D68111CBD2CA749184C34F64B5CC7735E445"&&hash(current)!=="F95694E6D31E9B1625FBF1B4B62C147210EFFEC26C71141734D1CFFE8A23F6A9"&&hash(current)!=="130910BEE9837D4B6278A56308816492C66F9D13D7A5979FDEF309B1B68ED93D"&&hash(current)!=="4EC4B55586C469C165D31918C4CB339EE054643E71CD31C992FC25C17CD15F0B"&&!current.equals(undo?result:source))throw Error('Unexpected file. Stopped.');
+ if(hash(current)!=='CB19B6BA18706618E6E254D41C3EE51ECD164EE101D086EA0D70F8262285FF13'&&hash(current)!=="FF31971507EE1FFF0B571EA13922D3B3AA4F892AAEA8D34278024FABF764CE8F"&&hash(current)!=="E35FDFB09A9C39AB1772AE2ECFCC4BF2B57520AA5BEFEB3DE6291B1A14109256"&&hash(current)!=="DAC105C6659935F21148909ECF1C2695EDC7D7A04219636A80B8A39AD63BD134"&&hash(current)!=="1914E923E06DB3C5ABC8D683091D7EEED3C3E419C46CE649ED367BC0054DF012"&&hash(current)!=="3EE1F64FD1291E42496499F91F72C98BB44784D40DA7CC92467C67F61BEA9AAD"&&hash(current)!=="22703496578BB4B40A230F80722B26740847CA9057E0C76C141FD9ED547152C9"&&hash(current)!=="94FD97DD8D484D2EC83985192DC5DA323F6A3163DC3F03CC705E9EB5C2969CDC"&&hash(current)!=="75C9EC998991DBD81F3BEA70B77361075AC59C9A1306842B597B02B2577C7D84"&&hash(current)!=="B9EE99F23992C9C4FA0523AD9DBA2160FEB094D1BD72E683070953184F40E185"&&hash(current)!=="A6B6EB95C12EB44451C420DFC1E5346CFF13F8895EC1FCCE9C5154269DCA4965"&&hash(current)!=="99E7E0CED945815F1475C949F0F2AC8DEA8FE929EBF47BF0F15C98A15B9DE4D3"&&hash(current)!=="8CF374D8DD1879C0F2FE4B645FD728D3402F021DE4F95D05751225795E0C600B"&&hash(current)!=="2871D916C4A748C5A64D1CB09C27775C24AAE9A3B71735BB73F5D4858B41D036"&&hash(current)!=="C4DA208E6912865825CDFE3C90C7BDA0ABB3173644B4BFF90566BADFF5A8A984"&&hash(current)!=="6829D419B45E5BB468D665561BD5D154710FEA4BC79E0340E250AC9CB68BD670"&&hash(current)!=="11183215A05A71C6B5628770FEF4AA2D91005F95176D8CB18952D20E11810916"&&hash(current)!=="1757CE0AF18B5B2ABE26208DCD18CDD75B1DF89BFC605EAE7D1219405A4D5972"&&hash(current)!=="B5346A1F84344314C482DA9DFEB29CB75890EFD57294C2ABFD8738EC7323FB93"&&hash(current)!=="E4361B3E74A23B3496BDDBD9BA872E87AC3974ACCC0A9283ACB88270EFBD9D0B"&&hash(current)!=="6298E01244AC2721E5AD43C069712DB381D2E02E3328A78241C492B258E815D7"&&hash(current)!=="9FBD34DAF6F806B2294594B50F86D68111CBD2CA749184C34F64B5CC7735E445"&&hash(current)!=="F95694E6D31E9B1625FBF1B4B62C147210EFFEC26C71141734D1CFFE8A23F6A9"&&hash(current)!=="130910BEE9837D4B6278A56308816492C66F9D13D7A5979FDEF309B1B68ED93D"&&hash(current)!=="4EC4B55586C469C165D31918C4CB339EE054643E71CD31C992FC25C17CD15F0B"&&!current.equals(undo?result:source))throw Error('Unexpected file. Stopped.');
  cp.execFileSync(process.execPath,['--input-type=module','--check'],{input:desired,stdio:['pipe','ignore','inherit']});
  if(!fs.existsSync(bak))fs.writeFileSync(bak,source,{flag:'wx'});
  if(hash(fs.readFileSync(bak))!==original)throw Error('Backup verification failed');
- const tmp=file+'.'+process.pid+'.tmp';
+ const tmp=file+'.'+crypto.randomUUID()+'.tmp';
+ try{
  fs.writeFileSync(tmp,desired,{flag:'wx'});
  if(!fs.readFileSync(tmp).equals(desired)||!fs.readFileSync(file).equals(current))throw Error('File changed');
- fs.renameSync(tmp,file);
+ for(let n=0;;n++){
+   if(!fs.readFileSync(file).equals(current))throw Error('File changed before replace');
+   try{fs.renameSync(tmp,file);break}catch(err){
+    if(n>=4||!['EBUSY','EPERM','EACCES'].includes(err.code))throw err;
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,50*2**n)
+   }
+ }
+ }finally{fs.rmSync(tmp,{force:true,maxRetries:3})}
  if(!fs.readFileSync(file).equals(desired))throw Error('Verification failed');
  console.log(undo?'Restored OK':'Installed OK');
 }
