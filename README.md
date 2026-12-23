@@ -2,9 +2,18 @@
 
 Windows x64 本地音乐播放器社区修改版，包含 **Twilight Echo 1.3.1**（含两处渲染层增量修改，见 [location-host.cjs](location-host.cjs)）与 **莱茵生命 0.2.9** 插件的 R20.3 改动。
 
-**[下载 Windows 完整安装包（R20.3 Audit）](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/download/R20.3/TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R20.3-Universal-x64-Audit.exe)** · [全部发布文件](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/tag/R20.3) · [R20.3 说明与测试记录](docs/R20.3-Audit.md) · [校验值](SHA256SUMS.txt)
+**[下载单插件包 `.tep`（约 30.6 MiB）](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/download/R20.3/com.twilightecho.experience.rhine-lab-0.2.9-R20.3.tep)** · **[下载 Windows 完整安装包（约 211 MiB）](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/download/R20.3/TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R20.3-Universal-x64-Audit.exe)** · [全部发布文件](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/tag/R20.3) · [R20.3 说明与测试记录](docs/R20.3-Audit.md) · [校验值](SHA256SUMS.txt)
 
-## 第一次安装
+## 两种安装方式（二选一）
+
+### 方式 A：已有 Twilight Echo 1.3.1+ 的用户 — 单插件安装（推荐，约 30.6 MiB）
+
+1. 前往 [R20.3 发布页](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/tag/R20.3) 下载 `com.twilightecho.experience.rhine-lab-0.2.9-R20.3.tep`（无需重装播放器，不改动宿主程序）。
+2. 打开 Twilight Echo → **扩展 / 插件管理** → 选择 **安装本地插件包（`.tep`）**，选中刚下载的 `.tep` 文件并确认启用。
+3. 在外观 / 完整界面中选择「莱茵生命」即可使用全部 R20.3 插件功能（256 条播放历史、研究室精简、通用离线分类、手柄优化与渲染修复等）。
+4. 说明：歌词页顶部 `AUDIO RECORD` 本地目录点击定位需要宿主配合，在未打补丁的官方宿主上会自动隐藏，不影响其他任何功能。
+
+### 方式 B：首次安装或需要完整功能 — Windows 完整安装包（约 211 MiB）
 
 1. 前往 [R20.3 发布页](https://github.com/aarondanielsnelson-ship-it/TwilightEcho-RhineLab/releases/tag/R20.3) 下载约 211 MiB 的 `TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R20.3-Universal-x64-Audit.exe`。**升级 R20.3 请使用完整 EXE。**
 2. 彻底退出正在运行的 Twilight Echo（包括托盘图标）。若此前安装过其他修改版，请先做好备份。
