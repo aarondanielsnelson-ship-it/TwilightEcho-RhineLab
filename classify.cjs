@@ -1,4 +1,6 @@
 function classifyLibrary(lib){
+ if(!lib||typeof lib!=="object")lib={};
+ const listOf=value=>Array.isArray(value)?value:[];
  const aliases=new Map();
  const families={
   '流行':'pop|popular|流行音乐|ポップ|ポップス|팝|synthpop|dance pop|ballad|抒情|流行乐|欧美流行|city pop|dream pop|indie pop',
@@ -20,8 +22,8 @@ function classifyLibrary(lib){
  const norm=x=>x.normalize('NFKC').trim().replace(/\s+/g,' '),key=x=>norm(x).toLowerCase().replace(/[\s_.‐‑–-]/g,'');
  for(const [label,values] of Object.entries(families))for(const x of [label,...values.split('|')])aliases.set(key(x),label);
  const labels=new Map(),artists=new Map();
- const codes='Blues|Classic Rock|Country|Dance|Disco|Funk|Grunge|Hip-Hop|Jazz|Metal|New Age|Oldies|Other|Pop|R&B|Rap|Reggae|Rock|Techno|Industrial|Alternative|Ska|Death Metal|Pranks|Soundtrack|Euro-Techno|Ambient|Trip-Hop|Vocal|Jazz+Funk|Fusion|Trance|Classical|Instrumental|Acid|House|Game|Sound Clip|Gospel|Noise|Alternative Rock|Bass|Soul|Punk|Space|Meditative|Instrumental Pop|Instrumental Rock|Ethnic|Gothic|Darkwave|Techno-Industrial|Electronic|Pop-Folk|Eurodance|Dream|Southern Rock|Comedy|Cult|Gangsta|Top 40|Christian Rap|Pop/Funk|Jungle|Native American|Cabaret|New Wave|Psychedelic|Rave|Showtunes|Trailer|Lo-Fi|Tribal|Acid Punk|Acid Jazz|Polka|Retro|Musical|Rock & Roll|Hard Rock|Folk|Folk-Rock|National Folk|Swing|Fast Fusion|Bebop|Latin|Revival|Celtic|Bluegrass|Avantgarde|Gothic Rock|Progressive Rock|Psychedelic Rock|Symphonic Rock|Slow Rock|Big Band|Chorus|Easy Listening|Acoustic|Humour|Speech|Chanson|Opera|Chamber Music|Sonata|Symphony|Booty Bass|Primus|Porn Groove|Satire|Slow Jam|Club|Tango|Samba|Folklore|Ballad|Power Ballad|Rhythmic Soul|Freestyle|Duet|Punk Rock|Drum & Bass|A Cappella|Euro-House|Dance Hall|Goa|Drum & Bass|Club-House|Hardcore|Terror|Indie|Britpop|Negerpunk|Polsk Punk|Beat|Christian Gangsta Rap|Heavy Metal|Black Metal|Crossover|Contemporary Christian|Christian Rock|Merengue|Salsa|Thrash Metal|Anime|JPop|Synthpop'.split('|');
- const host=new Map((lib.genres||[]).filter(g=>g?.id!=null).map(g=>[String(g.id),g.name]));
+ const codes='Blues|Classic Rock|Country|Dance|Disco|Funk|Grunge|Hip-Hop|Jazz|Metal|New Age|Oldies|Other|Pop|R&B|Rap|Reggae|Rock|Techno|Industrial|Alternative|Ska|Death Metal|Pranks|Soundtrack|Euro-Techno|Ambient|Trip-Hop|Vocal|Jazz+Funk|Fusion|Trance|Classical|Instrumental|Acid|House|Game|Sound Clip|Gospel|Noise|Alternative Rock|Bass|Soul|Punk|Space|Meditative|Instrumental Pop|Instrumental Rock|Ethnic|Gothic|Darkwave|Techno-Industrial|Electronic|Pop-Folk|Eurodance|Dream|Southern Rock|Comedy|Cult|Gangsta|Top 40|Christian Rap|Pop/Funk|Jungle|Native American|Cabaret|New Wave|Psychedelic|Rave|Showtunes|Trailer|Lo-Fi|Tribal|Acid Punk|Acid Jazz|Polka|Retro|Musical|Rock & Roll|Hard Rock|Folk|Folk-Rock|National Folk|Swing|Fast Fusion|Bebop|Latin|Revival|Celtic|Bluegrass|Avantgarde|Gothic Rock|Progressive Rock|Psychedelic Rock|Symphonic Rock|Slow Rock|Big Band|Chorus|Easy Listening|Acoustic|Humour|Speech|Chanson|Opera|Chamber Music|Sonata|Symphony|Booty Bass|Primus|Porn Groove|Satire|Slow Jam|Club|Tango|Samba|Folklore|Ballad|Power Ballad|Rhythmic Soul|Freestyle|Duet|Punk Rock|Drum & Bass|A Cappella|Euro-House|Dance Hall|Goa|Drum Solo|Club-House|Hardcore|Terror|Indie|Britpop|Negerpunk|Polsk Punk|Beat|Christian Gangsta Rap|Heavy Metal|Black Metal|Crossover|Contemporary Christian|Christian Rock|Merengue|Salsa|Thrash Metal|Anime|JPop|Synthpop'.split('|');
+ const host=new Map(listOf(lib.genres).filter(g=>g?.id!=null).map(g=>[String(g.id),g.name]));
  function lookup(id){
   if(id==null||/^fallback:/i.test(id))return '';
   return host.get(String(id))||(/^(genre:|source-)/i.test(id)?'':String(id))
@@ -51,7 +53,7 @@ function classifyLibrary(lib){
    }
   }
   vote([a.rawGenres,a.genre,a.genres],1);
-  for(const t of a.tracks||[])vote([t.genre,t.genres,t.rawGenres,lookup(t.genreId)],2);
+  for(const t of a.tracks)vote([t.genre,t.genres,t.rawGenres,lookup(t.genreId)],2);
   if(!scores.size)vote([lookup(a.genreId)],1);
   const top=[...scores].sort((x,y)=>y[1]-x[1])[0]?.[0];
   return top?labels.get(top):undefined
@@ -60,7 +62,11 @@ function classifyLibrary(lib){
   const id=key(String(a.albumArtist||a.artist||''));
   return /^(va|variousartists|various|unknownartist|unknown|群星|合集|原声带|未知歌手|未知艺术家|未知)$/.test(id)?'':id
  }
- const source=lib.albums||[];
+ const source=listOf(lib.albums).filter(a=>a&&typeof a==='object').map(a=>{
+  const tracks=listOf(a.tracks);
+  if(tracks===a.tracks&&tracks.every(t=>t&&typeof t==='object')&&Object.keys(tracks).length===tracks.length)return a;
+  return {...a,tracks:tracks.filter(t=>t&&typeof t==='object')}
+ });
  const direct=source.map(a=>{
   const name=classify(a),who=artist(a);
   if(who&&name){

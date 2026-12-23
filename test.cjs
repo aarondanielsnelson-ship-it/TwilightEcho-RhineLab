@@ -32,7 +32,30 @@ const give=extract('function handOffCover(','function fromR9(')
 const rec={},tex=()=>({userData:{},anisotropy:2,rhinePreview:{record:rec}}),ta=tex(),tb=tex()
 const mesh={userData:{},material:{map:tb,transparent:true}},slot={texture:tb,revision:0,reveal:{original:{value:tb},copyFrom(){}}}
 const ctx={recordKey:()=>1,selectedKey:1,selectedRecord:rec,selectedTexture:ta,selected:{material:{map:ta,transparent:false}},selectedReveal:{original:{value:ta},reset(){}},printPool:new Map([[rec,{texture:ta}]])}
-a(give.call(ctx,mesh,slot,rec));a.equal(mesh.material.map,ta);a.equal(ctx.selected.material.map,tb);a(mesh.material.transparent&&!ctx.selected.material.transparent);a(!ta.rhinePreview&&!tb.rhinePreview&&!ctx.printPool.size)
+a(give.call(ctx,mesh,slot,rec));a.equal(mesh.material.map,ta);a.equal(ctx.selected.material.map,tb);a(!mesh.material.transparent&&mesh.material.depthTest&&mesh.material.depthWrite&&!ctx.selected.material.transparent);a(!ta.rhinePreview&&!tb.rhinePreview&&!ctx.printPool.size)
 console.log('raw controller, hat, high refresh, slow frames and material transfer OK')
 
 
+
+a.equal(classify({albums:[{genre:'127'}]}).genres[0].name,'Drum Solo')
+function fragment(start,end){const i=code.indexOf(start),j=code.indexOf(end,i);a(i>=0&&j>i);return code.slice(i,j)}
+const scroll=Function('M0',fragment('function moveLyric(d)','function menu(){')+';return moveLyric')({lines:[{}]})
+a.doesNotThrow(()=>scroll(1))
+const pads=[{index:0,buttons:[{}]},{index:1,buttons:[{pressed:true}]}]
+const active=Function('controllers','pad','let seek=null,lyric=-1,context="";function mark(){}function releaseList(){};'+fragment('const pressedPad=','if(!pad?.connected)')+'return pad')
+a.equal(active(new Map(pads.map(device=>[device.index,{device}])),pads[0]),pads[1])
+console.log('R20 active pad, missing lyric offsets, ID3 127 OK')
+
+for(const func of [classify,classifyIsolated]){
+ a.deepEqual(func(null).albums,[]);
+ const sparse=func({genres:{},albums:[null,{tracks:[null,...Array(1),{genre:'Rock'}]},{tracks:7}]});
+ a.equal(sparse.albums.length,2);
+ a.equal(sparse.albums[0].tracks.length,1);
+ a.deepEqual(sparse.albums[1].tracks,[]);
+}
+const pollBoth=Function(fragment('function poll(p,t,send,detail)','let panel,pad,check=')+
+ ';const controllers=new Map();let seek=null,pad;function releaseList(){}function mark(){};return (devices,send)=>{pad=devices[0];for(const device of devices)controllers.set(device.index,{device,poll:(p,t,emit)=>{if(p.pressed)emit("lane+")}});poll(pad,1,send,false)}')();
+let emitted=0;
+pollBoth([{index:0,pressed:true},{index:1,pressed:true}],()=>emitted++);
+a.equal(emitted,1);
+console.log('Sparse library, injected classifier and mirrored gamepad OK');

@@ -1,6 +1,6 @@
 # 版权、许可与第三方声明 (NOTICE)
 
-本文件说明本仓库（R17 审计修复补丁工程及 R19 完整安装包）及 GitHub Releases 中分发的 Windows 完整安装包与补丁包的版权归属、第三方组件许可及非代码资产边界。
+本文件说明本仓库（社区补丁工程及 R20.3 完整安装包）及 GitHub Releases 中分发的 Windows 完整安装包与补丁包的版权归属、第三方组件许可及非代码资产边界。
 
 ## 1. 本仓库代码范围（MIT License）
 
@@ -18,10 +18,10 @@
 
 ## 3. Release 完整安装包（EXE）第三方组件说明
 
-GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R19-Universal-x64-Audit.exe`）打包了未修改的 Twilight Echo 1.3.1 官方构建、打好 R19 审计修复补丁的莱茵生命 0.2.9 插件、嵌入式 Python 运行时及辅助脚本。各组件保留其原许可证，不被本仓库统一改授 MIT：
+GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab-0.2.9-R20.3-Universal-x64-Audit.exe`）打包了 Twilight Echo 1.3.1 官方构建（仅对 `resources/app.asar` 渲染层做了两处增加 `player.currentFolder` 的增量修改，脚本见 [location-host.cjs](./location-host.cjs)，保留原 Apache-2.0 协议并未修改主进程路径授权逻辑）、打好 R20.3 补丁的莱茵生命 0.2.9 插件、嵌入式 Python 运行时及辅助脚本。各组件保留其原许可证，不被本仓库统一改授 MIT：
 
 ### 3.1 核心播放器与桌面运行时
-- **Twilight Echo 1.3.1 本体**（`resources/app.asar` 等）：**Apache License 2.0**。原文见 [licenses/APACHE-2.0.txt](./licenses/APACHE-2.0.txt)，上游完整第三方归属声明见 [licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt](./licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt)（对应上游 tag `v1.3.1`）。
+- **Twilight Echo 1.3.1 本体**（`resources/app.asar` 等，含 [location-host.cjs](./location-host.cjs) 所述两处渲染层增量修改）：**Apache License 2.0**。原文见 [licenses/APACHE-2.0.txt](./licenses/APACHE-2.0.txt)，上游完整第三方归属声明见 [licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt](./licenses/TWILIGHT-ECHO-THIRD-PARTY-NOTICES.txt)（对应上游 tag `v1.3.1`）。
 - **Electron**：**MIT License**，原文见 [licenses/ELECTRON-LICENSE.txt](./licenses/ELECTRON-LICENSE.txt)。
 - **Chromium 与内嵌 `ffmpeg.dll`**：遵循 Chromium 及各内置开源组件许可，随安装包附带于安装目录 `LICENSES.chromium.html`。
 
@@ -38,7 +38,7 @@ GitHub Releases 中发布的完整安装包（`TwilightEcho-Setup-1.3.1-RhineLab
 
 ### 3.3 嵌入式 Python 运行时（`tools/runtime/`）
 - **Python 3.13.12 Windows Embeddable Package**：遵循 **Python Software Foundation License Version 2**（并附随内嵌 OpenSSL 3.0.18、SQLite 3.50.4、libffi 等声明），原文见 [licenses/PYTHON-PSF-LICENSE.txt](./licenses/PYTHON-PSF-LICENSE.txt)。
-- 说明：R19 安装包**未捆绑** `ncmdump.exe`（`tools/pipeline.py` 仅在用户本机存在该工具时按需调用）。
+- 说明：R20.3 安装包**未捆绑** `ncmdump.exe`（`tools/pipeline.py` 仅在用户本机存在该工具时按需调用）。
 
 ### 3.4 莱茵生命 0.2.9 插件字体与前端依赖
 - **MiSans 字体**（`MiSans-Light.woff2` / `MiSans-Regular.woff2` / `MiSans-Demibold.woff2` / `MiSans-Bold.woff2`）：Copyright © 2020-2025 Beijing Xiaomi Mobile Software Co.,Ltd.，按 MiSans 字体协议随应用原样嵌入；**不是 MIT**，不得将字体文件作为独立字体包或商品再分发。详见 [licenses/MISANS-NOTICE.txt](./licenses/MISANS-NOTICE.txt) 与 [licenses/MISANS-LICENSE.pdf](./licenses/MISANS-LICENSE.pdf)。

@@ -111,7 +111,7 @@ function fromR7(buf){
   if(src.split(key).length!==2)throw Error('Mismatch '+key);
   src=src.replace(key,()=>value)
  }
- edit('function Wh(n){if(ws=0,b0||ec)return;',pace60.toString()+';const rhineClock=pace60();let refreshRhineGlass;function Wh(n){if(ws=0,b0||ec)return;if(!rhineClock.accept(n)){ws=requestAnimationFrame(Wh);return}');
+ edit('function Wh(n){if(ws=0,b0||ec)return;',pace60.toString().replaceAll('\r\n','\n')+';const rhineClock=pace60();let refreshRhineGlass;function Wh(n){if(ws=0,b0||ec)return;if(!rhineClock.accept(n)){ws=requestAnimationFrame(Wh);return}');
  edit('Ta.begin(n),sr===void 0&&(sr=n)','Ta.begin(n),refreshRhineGlass?.(),sr===void 0&&(sr=n,ul=-1)');
  edit('function tc(){ul=0,sr=void 0,hl=void 0,Ta.reset()','function tc(){rhineClock.reset(),ul=0,sr=void 0,hl=void 0,Ta.reset()');
  edit('        requestAnimationFrame(frame);','');
@@ -131,7 +131,7 @@ function fromR8(buf){
   if(src.split(key).length!==2)throw Error('Mismatch '+key);
   src=src.replace(key,()=>value)
  }
- edit('const Oi=cn,On=2048,vb=1/64',coverEdge.toString()+';const Oi=cn,On=coverEdge(innerWidth,innerHeight,devicePixelRatio),vb=1/64');
+ edit('const Oi=cn,On=2048,vb=1/64',coverEdge.toString().replaceAll('\r\n','\n')+';const Oi=cn,On=coverEdge(innerWidth,innerHeight,devicePixelRatio),vb=1/64');
  edit('this.covers?.flushUploads(this.renderer),this.composer.render()', 'this.covers?.flushUploads(this.renderer,3),this.composer.render()');
  edit('e.userData.coverDisposed=!1,this.loadDisplayImage(cs(t?.album),t).then(c=>{','e.userData.coverDisposed=!1;const cachedSnapshot=this.cachedImage(cs(t?.album));if(cachedSnapshot&&cachedSnapshot.decodedSize>=Math.min(On,Math.max(cachedSnapshot.width,cachedSnapshot.height))&&t!==this.selectedRecord)return;this.loadDisplayImage(cs(t?.album),t).then(c=>{');
  edit('+" ms · MAX "+stats.frameMax+" ms"', '+" ms · MAX "+stats.frameMax+" ms · CPU95 "+stats.cpuP95+" ms · >50 "+stats.over50ms+" · TEX "+On');
@@ -162,6 +162,7 @@ function handOffCover(mesh,slot,record){
  slot.canvas=prior.canvas;
  slot.texture=prior.texture;
  mesh.material.map=prior.texture;
+ if(mesh.material.transparent||!mesh.material.depthTest||!mesh.material.depthWrite||mesh.material.opacity!==1)Object.assign(mesh.material,{transparent:false,depthWrite:true,depthTest:true,opacity:1,needsUpdate:true});
  if(!slot.reveal.ready)slot.reveal.original.value=prior.texture;
  mesh.userData.coverDisposed=false;
  return true;
@@ -172,7 +173,7 @@ function fromR9(buf){
   if(src.split(key).length!==2)throw Error('Mismatch '+key);
   src=src.replace(key,()=>value)
  }
- edit('class _b{array;',handOffCover.toString()+';class _b{array;');
+ edit('class _b{array;',handOffCover.toString().replaceAll('\r\n','\n')+';class _b{array;');
  edit('snapshot(e,t=this.selectedRecord){let i=', 'snapshot(e,t=this.selectedRecord,move=false){let i=');
  edit('this.snapshots.set(e,i)}const{canvas:s,texture:r}=i;', 'this.snapshots.set(e,i)}if(move&&handOffCover.call(this,e,i,t)){rhinePerf.swaps++;return}const{canvas:s,texture:r}=i;');
  edit('f&&this.covers?.snapshot(f);','f&&this.covers?.snapshot(f,undefined,true);');
@@ -204,7 +205,7 @@ function addForecast(src,transport,component,css){
  edit('refreshBtn.disabled=false;report(msg||"已刷新");','refreshBtn.disabled=false;forecast.invalidate();report(msg||"已刷新");');
  return src
 }
-function fromR10(buf){return Buffer.from(addForecast(fromR9(buf).toString(),...["function createTransport(call,ui,load,shuffle,feedback){\n let pending=0,running=false,epoch=0,changed=ui.mode===\"shuffle\",until=0;\n const rotations=new Map();let observer=()=>{},queueVersion=0;\n const method=d=>d>0?'player.next':'player.previous';\n const key=x=>x?.id??x;\n function locate(ids,st){\n   const id=st.currentTrack?.id;\n   return ids[st.currentIndex]===id?st.currentIndex:ids.indexOf(id)\n }\n function sequence(all,id,prior){\n   if(!all.includes(id)||all.length<2)return null;\n   if(ui.mode!=='shuffle')return all;\n   const saved=rotations.get(id);if(saved&&(saved.all===all||(saved.all.length===all.length&&all.every((v,k)=>saved.all[k]===v))))return saved.order;\n   const order=shuffle(all,id);\n   if(prior&&prior!==id&&order.includes(prior)){order.splice(order.indexOf(prior),1);if(order.length>2)order.unshift(prior);else order.push(prior)}\n   rotations.set(id,{all,order});if(rotations.size>5)rotations.delete(rotations.keys().next().value);\n   return order;\n }\n async function plan(st,q){\n   const id=st.currentTrack?.id;\n   if(!id)return null;\n   const ids=q.map(key),i=locate(ids,st),reorder=changed;\n   const needed=reorder||i<1||i+2>=ids.length;\n   let all=[];\n   if(needed)try{all=await load(false)}catch{}\n   function pair(where,current,offset){\n     if(!where||where.length<2)return null;\n     const index=where.indexOf(current);\n     return index<0?null:{id:where[(index+offset+where.length)%where.length],order:where}\n   }\n   let prior;\n   if(reorder&&ui.mode==='shuffle'){\n     const recent=typeof loadHist==='function'?loadHist().find(x=>x!==id&&all.includes(x)):null;\n     prior=recent;\n   }\n   const custom=reorder||i<0?sequence(all,id,prior):null;\n   const native=(index)=>ids[index]!=null?{id:ids[index],order:ids,native:true}:null;\n   const edge=()=>sequence(all,id);\n   const prev=custom?pair(custom,id,-1):i>0?native(i-1):pair(edge(),id,-1);\n   const next=custom?pair(custom,id,1):i>=0&&i+1<ids.length?native(i+1):pair(edge(),id,1);\n   let later=null;\n   if(next){\n     if(next.native){\n       later=native(i+2);\n       if(!later&&!ui.stop)later=pair(sequence(all,next.id),next.id,1);\n     }else later=pair(next.order,next.id,1);\n   }\n   return {prev,next,later,i,ids,reorder,custom,queue:q};\n }\n async function step(dir,auto){\n   const rev=epoch;\n   const state=await call('player.state');\n   if(rev!==epoch&&auto)return;\n   const id=state?.currentTrack?.id;\n   if(auto&&(id!==auto||!['idle','ended','stopped'].includes(state.transport)))return;\n   if(!id)return call(method(dir));\n\n   const q=await call('player.queue').catch(()=>null);\n   if(!Array.isArray(q))return auto?undefined:call(method(dir));\n   const mode=ui.mode;\n   const p=await plan(state,q);\n   if(mode!==ui.mode||auto&&(rev!==epoch||ui.stop||mode==='repeat'||(p.i>=0&&p.i<p.ids.length-1)))return;\n   const target=dir<0?p.prev:p.next;\n   if(!target)return auto?undefined:call(method(dir));\n   if(target.native&&dir>0)return call(method(dir));\n   if(target.native&&p.ids.indexOf(target.id)!==p.i-1)return call(method(dir));\n   const latest=await call('player.state');\n   if(latest?.currentTrack?.id!==id||mode!==ui.mode||auto&&(rev!==epoch||ui.stop||latest.transport!==state.transport))return;\n   await call('player.play',{id:target.id,ids:target.order});\n   if(mode===ui.mode)changed=false;\n }\n async function drain(auto){\n   if(running)return;\n   running=true;\n   feedback('切换中…');\n   try{\n     if(auto)await step(1,auto);\n     while(pending){const d=Math.sign(pending);pending-=d;await step(d)}\n     feedback('');\n   }catch(e){pending=0;feedback('切换失败，请重试');console.warn('Rhine transport',e)}\n   finally{running=false;until=Date.now()+900;queueVersion++;observer()}\n }\n return {\n   move(d){epoch++;pending=Math.max(-4,Math.min(4,pending+d));return drain()},\n   mode(){epoch++;changed=true;rotations.clear();queueVersion++;observer()},\n   refresh(){queueVersion++;observer()},\n   listen(fn){observer=fn},\n   get revision(){return epoch},\n   get queueVersion(){return queueVersion},\n   get busy(){return running||Date.now()<until},\n   get moving(){return running},\n   async preview(st){\n     const id=st.currentTrack?.id;\n     if(!id)return null;\n\n     const q=await call('player.queue');\n     if(!Array.isArray(q))throw Error('队列不可用');\n     const p=await plan(st,q);\n     const stop=ui.stop&&p.i>=0;\n     return {queue:q,rows:[p.prev,stop&&p.i===p.ids.length-1?null:p.next,stop&&p.i+2>=p.ids.length?null:p.later].map(x=>x?.id??null)};\n   },\n   end(id){if(id&&!this.busy&&!ui.stop&&ui.mode!=='repeat')return drain(id)}\n };\n}\r\n\r\n\r\n","function mountForecast(host,root,transport,ui){\n const button=document.createElement('button');\n button.className='twpm-btn tw-forecast-toggle';\n button.type='button';button.title='切歌预告';\n button.setAttribute('aria-label',button.title);\n button.setAttribute('aria-controls','tw-forecast');\n button.innerHTML='<svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h14M3 9h8M3 14h6\"/><path d=\"m13 10 5 3.5-5 3.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>';\n root.insertBefore(button,root.querySelector('output'));\n const box=document.createElement('aside');\n box.id='tw-forecast';box.setAttribute('aria-label','切歌预告');\n box.setAttribute('aria-live','polite');box.setAttribute('aria-atomic','true');\n const slots=['上一首','下一首','再下一首'].map((label,n)=>{\n   const row=document.createElement('div');row.className='tw-song';\n   row.innerHTML='<div class=\"tw-art\"><span aria-hidden=\"true\">♪</span><img alt=\"\" decoding=\"async\" hidden></div><div class=\"tw-lines\"><div class=\"tw-caption\"><b></b><span></span></div><strong></strong></div>';\n   const img=row.querySelector('img');\n   img.onerror=()=>{img.hidden=true};\n   img.onload=()=>{img.hidden=false};\n   row.querySelector('b').textContent=label;\n   box.append(row);\n   return {row,img,title:row.querySelector('strong'),artist:row.querySelector('.tw-caption span'),label};\n });\n host.append(box);\n let open=true;\n try{open=localStorage.getItem('rhine.forecast')!=='off'}catch{}\n function setOpen(){\n   button.setAttribute('aria-expanded',String(open));box.hidden=!open;\n   button.title=open?'收起切歌预告':'展开切歌预告';\n   if(open)invalidate();\n }\n button.onclick=()=>{open=!open;try{localStorage.setItem('rhine.forecast',open?'on':'off')}catch{}setOpen()};\n function place(){\n   const edge=root.parentElement?.classList.contains('minimal-transport')?root.parentElement:root;\n   const y=Math.ceil(edge.getBoundingClientRect().bottom)+7;\n   box.style.top=y+'px';\n   host.style.setProperty('--tw-forecast-end',(y+box.offsetHeight+9)+'px');\n }\n const resize=new ResizeObserver(place);resize.observe(box);resize.observe(root);\n const header=host.querySelector('.music-header');if(header)resize.observe(header);\n window.addEventListener('resize',place);\n const info=new Map();\n let albumsSeen=null, rendered=null;\n function catalogue(){\n   let albums=[];\n   try{albums=window.rhineMusic?.library?.albums||[]}catch{}\n   if(albums===albumsSeen)return;\n   albumsSeen=albums;info.clear();\n   for(const a of albums)for(const t of a.tracks||[]){\n     if(t?.id)info.set(t.id,{title:t.title,artist:t.artist||a.artist,art:t.coverUrl||a.coverUrl});\n   }\n }\n function paint(result,empty){\n   catalogue();\n   if(typeof fullCache!==\"undefined\")for(const a of fullCache.albums||[])for(const t of a.tracks||[])if(!info.has(t.id))info.set(t.id,{title:t.title,artist:t.artist,art:t.coverUrl});\r\n   const byId=new Map((result?.queue||[]).filter(t=>t?.id).map(t=>[t.id,t]));\n   slots.forEach(({row,title,artist,img,label},n)=>{\n     const id=result?.rows[n],meta=info.get(id),track=byId.get(id);\n     const name=empty||meta?.title||track?.title||(id?'曲目信息暂缺':ui.stop&&n?'队列结束':'暂无曲目');\n     const who=empty?'':meta?.artist||track?.artist||'';\n     const art=empty?'':meta?.art||track?.coverUrl||'';\n     if(title.textContent!==name)title.textContent=name;\n     if(artist.textContent!==who)artist.textContent=who;\n     row.title=label+' · '+name+(who?' — '+who:'');\n     row.classList.toggle('tw-empty',!id);\n     if(art!==(img.getAttribute('src')||'')){\n       img.hidden=true;\n       if(art)img.src=art;else img.removeAttribute('src');\n     }\n   });\n }\n let lastKey='',version=0,working=false,dirty=false,queued=false;\n function invalidate(){\n   lastKey='';version++;\n   if(!open||queued||document.hidden)return;\n   queued=true;\n   queueMicrotask(async()=>{\n     queued=false;\n     if(transport.moving||!box.isConnected)return;\n     try{const stamp=version,st=await call('player.state');if(stamp===version)update(st)}catch{}\n   });\n }\n function update(st){\n   if(!open||document.hidden||transport.moving||!box.isConnected)return;\n   const id=st?.currentTrack?.id;\n   const key=JSON.stringify([id,st?.currentIndex,ui.mode,ui.stop,transport.queueVersion]);\n   if(lastKey===key){\n     if(rendered&&albumsSeen!==window.rhineMusic?.library?.albums&&window.rhineMusic?.library?.albums?.length){\n       const ids=rendered.rows;\n       const albums=window.rhineMusic.library.albums;\n       if(!albumsSeen?.length||ids.some(x=>x&&!info.get(x)?.art))paint(rendered);\n       else albumsSeen=albums;\n     }\n     return;\n   }\n   if(working){dirty=true;version++;return}\n   lastKey=key;\n   if(!id){rendered=null;paint(null,'等待播放');return}\n   working=true;const stamp=++version;\n   transport.preview(st).then(result=>{\n     if(stamp!==version||transport.moving)return;\n     rendered=result;paint(result);\n   }).catch(()=>{if(stamp===version){paint(null,'队列暂不可用');lastKey=''}})\n   .finally(()=>{working=false;if(dirty){dirty=false;invalidate()}});\n }\n transport.listen(invalidate);\n try{if(typeof _u==='function')_u('queue',()=>transport.refresh())}catch{}\n paint(null,'正在读取…');setOpen();place();\n return {update,invalidate};\n}\r\n\r\n","#twpm-root .tw-forecast-toggle[aria-expanded=true]{color:var(--accent);opacity:1}\n#tw-forecast{\n --tint:color-mix(in srgb,var(--surface,#efede7) 68%,transparent);\n position:absolute;right:var(--music-brand-right,24px);z-index:7;\n width:min(825px,calc(100% - 350px));display:grid;grid-template-columns:1fr 1.12fr 1fr;\n align-items:center;box-sizing:border-box;padding:4px;\n background:linear-gradient(115deg,#ffffff14,transparent 63%),var(--tint);\n color:var(--ink,#232722);border-radius:12px;\n box-shadow:inset 0 0 0 1px var(--line,#23272229),inset 0 1px 0 #fff2;\n backdrop-filter:blur(16px) saturate(110%);font:500 12px/1.15 MiSans,system-ui,sans-serif;\n -webkit-app-region:no-drag;user-select:none;\n}\n.music-app[data-theme=night] #tw-forecast{--tint:rgba(13,25,42,.67);background:linear-gradient(125deg,#ffffff09,transparent 55%),var(--tint)}\n#tw-forecast[hidden],body:has(.music-panel-scrim) #tw-forecast,.music-app:has(.music-header[inert]) #tw-forecast{display:none}\n#tw-forecast .tw-song{position:relative;display:flex;align-items:center;gap:9px;min-width:0;padding:3px 10px;border-radius:8px;height:36px;box-sizing:border-box}\n#tw-forecast .tw-song:nth-child(2){background:color-mix(in srgb,var(--accent) 10%,transparent)}\n#tw-forecast .tw-art{position:relative;overflow:hidden;flex:0 0 29px;height:29px;border-radius:5px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;color:var(--muted)}\n#tw-forecast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n#tw-forecast .tw-lines{min-width:0;flex:1}\n#tw-forecast .tw-caption{display:flex;align-items:center;gap:7px;line-height:12px;font-size:10px;color:color-mix(in srgb,var(--ink) 76%,transparent)}\n#tw-forecast b{flex:none;letter-spacing:.06em;font-weight:600}\n#tw-forecast .tw-song:nth-child(2) b{color:color-mix(in srgb,var(--accent) 83%,var(--ink))}\n#tw-forecast strong,#tw-forecast .tw-caption span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#tw-forecast .tw-caption span:not(:empty){border-left:1px solid var(--line);padding-left:7px}\n#tw-forecast strong{line-height:16px;margin-top:1px;font-size:12px;font-weight:550;letter-spacing:.01em}\n#tw-forecast .tw-empty strong{font-weight:400;opacity:.68}\n.music-app[data-reading=lyrics]:has(#tw-forecast:not([hidden])) .lyrics-reader{top:max(125px,var(--tw-forecast-end,125px))}\n@media(max-width:1179px){\n #tw-forecast{width:min(725px,calc(100% - 230px))}\n #tw-forecast .tw-caption span{display:none}\n #tw-forecast .tw-song{padding:3px 7px;gap:6px}\n}\n@media(max-width:800px){\n #tw-forecast{width:calc(100% - 2 * var(--music-brand-right,20px))}\n #tw-forecast .tw-song{padding-inline:6px}\n #tw-forecast .tw-art{display:none}\n #tw-forecast strong{font-size:11px}\n}\n.music-app[data-layout=portrait]:has(#tw-forecast:not([hidden])) .lyrics-reader{top:max(36%,var(--tw-forecast-end,36%))}\n@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#tw-forecast{background:var(--surface)!important;backdrop-filter:none}}\r\n"]))}
+function fromR10(buf){return Buffer.from(addForecast(fromR9(buf).toString(),...["function createTransport(call,ui,load,shuffle,feedback){\n let pending=0,running=false,epoch=0,changed=ui.mode===\"shuffle\",until=0;\n const rotations=new Map();let observer=()=>{},queueVersion=0;\n const method=d=>d>0?'player.next':'player.previous';\n const key=x=>x?.id??x;\n function locate(ids,st){\n   const id=st.currentTrack?.id;\n   return ids[st.currentIndex]===id?st.currentIndex:ids.indexOf(id)\n }\n function sequence(all,id,prior){\n   if(!all.includes(id)||all.length<2)return null;\n   if(ui.mode!=='shuffle')return all;\n   const saved=rotations.get(id);if(saved&&(saved.all===all||(saved.all.length===all.length&&all.every((v,k)=>saved.all[k]===v))))return saved.order;\n   const order=shuffle(all,id);\n   if(prior&&prior!==id&&order.includes(prior)){order.splice(order.indexOf(prior),1);if(order.length>2)order.unshift(prior);else order.push(prior)}\n   rotations.set(id,{all,order});if(rotations.size>5)rotations.delete(rotations.keys().next().value);\n   return order;\n }\n async function plan(st,q){\n   const id=st.currentTrack?.id;\n   if(!id)return null;\n   const ids=q.map(key),i=locate(ids,st),reorder=changed;\n   const needed=reorder||i<1||i+2>=ids.length;\n   let all=[];\n   if(needed)try{all=await load(false)}catch{}\n   function pair(where,current,offset){\n     if(!where||where.length<2)return null;\n     const index=where.indexOf(current);\n     return index<0?null:{id:where[(index+offset+where.length)%where.length],order:where}\n   }\n   let prior;\n   if(reorder&&ui.mode==='shuffle'){\n     const recent=typeof loadHist==='function'?loadHist().find(x=>x!==id&&all.includes(x)):null;\n     prior=recent;\n   }\n   const custom=reorder||i<0?sequence(all,id,prior):null;\n   const native=(index)=>ids[index]!=null?{id:ids[index],order:ids,native:true}:null;\n   const edge=()=>sequence(all,id);\n   const prev=custom?pair(custom,id,-1):i>0?native(i-1):pair(edge(),id,-1);\n   const next=custom?pair(custom,id,1):i>=0&&i+1<ids.length?native(i+1):pair(edge(),id,1);\n   let later=null;\n   if(next){\n     if(next.native){\n       later=native(i+2);\n       if(!later&&!ui.stop)later=pair(sequence(all,next.id),next.id,1);\n     }else later=pair(next.order,next.id,1);\n   }\n   return {prev,next,later,i,ids,reorder,custom,queue:q};\n }\n async function step(dir,auto){\n   const rev=epoch;\n   const state=await call('player.state');\n   if(rev!==epoch&&auto)return;\n   const id=state?.currentTrack?.id;\n   if(auto&&(id!==auto||!['idle','ended','stopped'].includes(state.transport)))return;\n   if(!id)return call(method(dir));\n\n   const q=await call('player.queue').catch(()=>null);\n   if(!Array.isArray(q))return auto?undefined:call(method(dir));\n   const mode=ui.mode;\n   const p=await plan(state,q);\n   if(mode!==ui.mode||auto&&(rev!==epoch||ui.stop||mode==='repeat'||(p.i>=0&&p.i<p.ids.length-1)))return;\n   const target=dir<0?p.prev:p.next;\n   if(!target)return auto?undefined:call(method(dir));\n   if(target.native&&dir>0)return call(method(dir));\n   if(target.native&&p.ids.indexOf(target.id)!==p.i-1)return call(method(dir));\n   const latest=await call('player.state');\n   if(latest?.currentTrack?.id!==id||mode!==ui.mode||auto&&(rev!==epoch||ui.stop||latest.transport!==state.transport))return;\n   await call('player.play',{id:target.id,ids:target.order});\n   if(mode===ui.mode)changed=false;\n }\n async function drain(auto){\n   if(running)return;\n   running=true;\n   feedback('切换中…');\n   try{\n     if(auto)await step(1,auto);\n     while(pending){const d=Math.sign(pending);pending-=d;await step(d)}\n     feedback('');\n   }catch(e){pending=0;feedback('切换失败，请重试');console.warn('Rhine transport',e)}\n   finally{running=false;until=Date.now()+900;queueVersion++;observer()}\n }\n return {\n   move(d){epoch++;pending=Math.max(-4,Math.min(4,pending+d));return drain()},\n   mode(){epoch++;changed=true;rotations.clear();queueVersion++;observer()},\n   refresh(){queueVersion++;observer()},\n   listen(fn){observer=fn},\n   get revision(){return epoch},\n   get queueVersion(){return queueVersion},\n   get busy(){return running||Date.now()<until},\n   get moving(){return running},\n   async preview(st){\n     const id=st.currentTrack?.id;\n     if(!id)return null;\n\n     const q=await call('player.queue');\n     if(!Array.isArray(q))throw Error('队列不可用');\n     const p=await plan(st,q);\n     const stop=ui.stop&&p.i>=0;\n     return {queue:q,rows:[p.prev,stop&&p.i===p.ids.length-1?null:p.next,stop&&p.i+2>=p.ids.length?null:p.later].map(x=>x?.id??null)};\n   },\n   end(id){if(id&&!this.busy&&!ui.stop&&ui.mode!=='repeat')return drain(id)}\n };\n}\r\n\r\n\r\n","function mountForecast(host,root,transport,ui){\n const button=document.createElement('button');\n button.className='twpm-btn tw-forecast-toggle';\n button.type='button';button.title='切歌预告';\n button.setAttribute('aria-label',button.title);\n button.setAttribute('aria-controls','tw-forecast');\n button.innerHTML='<svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h14M3 9h8M3 14h6\"/><path d=\"m13 10 5 3.5-5 3.5z\" fill=\"currentColor\" stroke=\"none\"/></svg>';\n root.insertBefore(button,root.querySelector('output'));\n const box=document.createElement('aside');\n box.id='tw-forecast';box.setAttribute('aria-label','切歌预告');\n box.setAttribute('aria-live','polite');box.setAttribute('aria-atomic','true');\n const slots=['上一首','下一首','再下一首'].map((label,n)=>{\n   const row=document.createElement('div');row.className='tw-song';\n   row.innerHTML='<div class=\"tw-art\"><span aria-hidden=\"true\">♪</span><img alt=\"\" decoding=\"async\" hidden></div><div class=\"tw-lines\"><div class=\"tw-caption\"><b></b><span></span></div><strong></strong></div>';\n   const img=row.querySelector('img');\n   img.onerror=()=>{img.hidden=true};\n   img.onload=()=>{img.hidden=false};\n   row.querySelector('b').textContent=label;\n   box.append(row);\n   return {row,img,title:row.querySelector('strong'),artist:row.querySelector('.tw-caption span'),label};\n });\n host.append(box);\n let open=true;\n try{open=localStorage.getItem('rhine.forecast')!=='off'}catch{}\n function setOpen(){\n   button.setAttribute('aria-expanded',String(open));box.hidden=!open;\n   button.title=open?'收起切歌预告':'展开切歌预告';\n   if(open)invalidate();\n }\n button.onclick=()=>{open=!open;try{localStorage.setItem('rhine.forecast',open?'on':'off')}catch{}setOpen()};\n function place(){\n   const edge=root.parentElement?.classList.contains('minimal-transport')?root.parentElement:root;\n   const y=Math.ceil(edge.getBoundingClientRect().bottom)+7;\n   box.style.top=y+'px';\n   host.style.setProperty('--tw-forecast-end',(y+box.offsetHeight+9)+'px');\n }\n const resize=new ResizeObserver(place);resize.observe(box);resize.observe(root);\n const header=host.querySelector('.music-header');if(header)resize.observe(header);\n window.addEventListener('resize',place);\n const info=new Map();\n let albumsSeen=null, rendered=null;\n function catalogue(){\n   let albums=[];\n   try{albums=window.rhineMusic?.library?.albums||[]}catch{}\n   if(albums===albumsSeen)return;\n   albumsSeen=albums;info.clear();\n   for(const a of albums)for(const t of a?.tracks||[]){\n     if(t?.id)info.set(t.id,{title:t.title,artist:t.artist||a.artist,art:t.coverUrl||a.coverUrl});\n   }\n }\n function paint(result,empty){\n   catalogue();\n   if(typeof fullCache!==\"undefined\")for(const a of fullCache?.albums||[])for(const t of a?.tracks||[])if(t?.id&&!info.has(t.id))info.set(t.id,{title:t.title,artist:t.artist,art:t.coverUrl});\r\n   const byId=new Map((result?.queue||[]).filter(t=>t?.id).map(t=>[t.id,t]));\n   slots.forEach(({row,title,artist,img,label},n)=>{\n     const id=result?.rows[n],meta=info.get(id),track=byId.get(id);\n     const name=empty||meta?.title||track?.title||(id?'曲目信息暂缺':ui.stop&&n?'队列结束':'暂无曲目');\n     const who=empty?'':meta?.artist||track?.artist||'';\n     const art=empty?'':meta?.art||track?.coverUrl||'';\n     if(title.textContent!==name)title.textContent=name;\n     if(artist.textContent!==who)artist.textContent=who;\n     row.title=label+' · '+name+(who?' — '+who:'');\n     row.classList.toggle('tw-empty',!id);\n     if(art!==(img.getAttribute('src')||'')){\n       img.hidden=true;\n       if(art)img.src=art;else img.removeAttribute('src');\n     }\n   });\n }\n let lastKey='',version=0,working=false,dirty=false,queued=false;\n function invalidate(){\n   lastKey='';version++;\n   if(!open||queued||document.hidden)return;\n   queued=true;\n   queueMicrotask(async()=>{\n     queued=false;\n     if(transport.moving||!box.isConnected)return;\n     try{const stamp=version,st=await call('player.state');if(stamp===version)update(st)}catch{}\n   });\n }\n function update(st){\n   if(!open||document.hidden||transport.moving||!box.isConnected)return;\n   const id=st?.currentTrack?.id;\n   const key=JSON.stringify([id,st?.currentIndex,ui.mode,ui.stop,transport.queueVersion]);\n   if(lastKey===key){\n     if(rendered&&albumsSeen!==window.rhineMusic?.library?.albums&&window.rhineMusic?.library?.albums?.length){\n       const ids=rendered.rows;\n       const albums=window.rhineMusic.library.albums;\n       if(!albumsSeen?.length||ids.some(x=>x&&!info.get(x)?.art))paint(rendered);\n       else albumsSeen=albums;\n     }\n     return;\n   }\n   if(working){dirty=true;version++;return}\n   lastKey=key;\n   if(!id){rendered=null;paint(null,'等待播放');return}\n   working=true;const stamp=++version;\n   transport.preview(st).then(result=>{\n     if(stamp!==version||transport.moving)return;\n     rendered=result;paint(result);\n   }).catch(()=>{if(stamp===version){paint(null,'队列暂不可用');lastKey=''}})\n   .finally(()=>{working=false;if(dirty){dirty=false;invalidate()}});\n }\n transport.listen(invalidate);\n try{if(typeof _u==='function')_u('queue',()=>transport.refresh())}catch{}\n paint(null,'正在读取…');setOpen();place();\n return {update,invalidate};\n}\r\n\r\n","#twpm-root .tw-forecast-toggle[aria-expanded=true]{color:var(--accent);opacity:1}\n#tw-forecast{\n --tint:color-mix(in srgb,var(--surface,#efede7) 68%,transparent);\n position:absolute;right:var(--music-brand-right,24px);z-index:7;\n width:min(825px,calc(100% - 350px));display:grid;grid-template-columns:1fr 1.12fr 1fr;\n align-items:center;box-sizing:border-box;padding:4px;\n background:linear-gradient(115deg,#ffffff14,transparent 63%),var(--tint);\n color:var(--ink,#232722);border-radius:12px;\n box-shadow:inset 0 0 0 1px var(--line,#23272229),inset 0 1px 0 #fff2;\n backdrop-filter:blur(16px) saturate(110%);font:500 12px/1.15 MiSans,system-ui,sans-serif;\n -webkit-app-region:no-drag;user-select:none;\n}\n.music-app[data-theme=night] #tw-forecast{--tint:rgba(13,25,42,.67);background:linear-gradient(125deg,#ffffff09,transparent 55%),var(--tint)}\n#tw-forecast[hidden],body:has(.music-panel-scrim) #tw-forecast,.music-app:has(.music-header[inert]) #tw-forecast{display:none}\n#tw-forecast .tw-song{position:relative;display:flex;align-items:center;gap:9px;min-width:0;padding:3px 10px;border-radius:8px;height:36px;box-sizing:border-box}\n#tw-forecast .tw-song:nth-child(2){background:color-mix(in srgb,var(--accent) 10%,transparent)}\n#tw-forecast .tw-art{position:relative;overflow:hidden;flex:0 0 29px;height:29px;border-radius:5px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;color:var(--muted)}\n#tw-forecast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n#tw-forecast .tw-lines{min-width:0;flex:1}\n#tw-forecast .tw-caption{display:flex;align-items:center;gap:7px;line-height:12px;font-size:10px;color:color-mix(in srgb,var(--ink) 76%,transparent)}\n#tw-forecast b{flex:none;letter-spacing:.06em;font-weight:600}\n#tw-forecast .tw-song:nth-child(2) b{color:color-mix(in srgb,var(--accent) 83%,var(--ink))}\n#tw-forecast strong,#tw-forecast .tw-caption span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#tw-forecast .tw-caption span:not(:empty){border-left:1px solid var(--line);padding-left:7px}\n#tw-forecast strong{line-height:16px;margin-top:1px;font-size:12px;font-weight:550;letter-spacing:.01em}\n#tw-forecast .tw-empty strong{font-weight:400;opacity:.68}\n.music-app[data-reading=lyrics]:has(#tw-forecast:not([hidden])) .lyrics-reader{top:max(125px,var(--tw-forecast-end,125px))}\n@media(max-width:1179px){\n #tw-forecast{width:min(725px,calc(100% - 230px))}\n #tw-forecast .tw-caption span{display:none}\n #tw-forecast .tw-song{padding:3px 7px;gap:6px}\n}\n@media(max-width:800px){\n #tw-forecast{width:calc(100% - 2 * var(--music-brand-right,20px))}\n #tw-forecast .tw-song{padding-inline:6px}\n #tw-forecast .tw-art{display:none}\n #tw-forecast strong{font-size:11px}\n}\n.music-app[data-layout=portrait]:has(#tw-forecast:not([hidden])) .lyrics-reader{top:max(36%,var(--tw-forecast-end,36%))}\n@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#tw-forecast{background:var(--surface)!important;backdrop-filter:none}}\r\n"]))}
 function clickable(src,css){
  function edit(a,b){
    if(src.split(a).length!==2)throw Error('mismatch '+a);
@@ -303,7 +304,7 @@ class RhineMotion {
   const o=this.o,now=performance.now();
   const moving=intro||o.musicArchiveMotion.active||o.dragging||o.outgoing.length||
     Math.abs(o.rotation-this.rotation)>.0006||Math.abs(o.detail-this.detail)>.0006||
-    Math.abs(overview-this.overview)>.0006||Math.abs(o.lift.value-this.lift)>.001||
+    Math.abs(overview-this.overview)>.0006||
     Math.abs(o.rail.value-this.rail)>.001||Math.abs(o.columnCamera.value-this.col)>.001||
     Math.abs(o.shoulder.value-this.shoulder)>.001;
   this.rotation=o.rotation;this.detail=o.detail;this.overview=overview;this.lift=o.lift.value;
@@ -448,7 +449,7 @@ function fromR14(buf){
  let s=fromR13(buf).toString();
  function edit(a,b){if(s.split(a).length!==2)throw Error('missing '+a);s=s.replace(a,()=>b)}
  function before(a,b){edit(a,b+';'+a)}
- before(' const method=d=>d>0?',historyTracker.toString()+`
+ before(' const method=d=>d>0?',historyTracker.toString().replaceAll('\r\n','\n')+`
  const actual=historyTracker(()=>{queueVersion++;observer()});
  if(typeof _u==='function')_u('player',actual.hear)`);
  edit('const needed=reorder||i<1||i+2>=ids.length;', 'const last=actual.previous(id);const needed=reorder||i<1||i+2>=ids.length||!!last&&!ids.includes(last);');
@@ -463,13 +464,13 @@ function fromR14(buf){
  edit('const rev=transport.revision;', 'const rev=transport.revision,histSerial=transport.historySerial;');
  edit('forecast?.update(st);','if(histSerial!==transport.historySerial)return;transport.heard(st);forecast?.update(st);');
  edit("id?'曲目信息暂缺':ui.stop&&n?", "id?'曲目信息暂缺':!n?'暂无播放历史':ui.stop&&n?");
- before('async function Ir(n,e=!1){',[tagLibrary,rhineOption,rhineTags].map(f=>f.toString()).join(';')+';const useRhineTags=rhineTags()');
+ before('async function Ir(n,e=!1){',[tagLibrary,rhineOption,rhineTags].map(f=>f.toString().replaceAll('\r\n','\n')).join(';')+';const useRhineTags=rhineTags()');
  edit('async function Ir(n,e=!1){const t=', 'async function Ir(n,e=!1){if(useRhineTags)n=classifyLibrary(n);const t=');
  before('if(e.id==="music-sort"',`if(e.id==="rhine-grouping"){localStorage.setItem("rhine.universalGrouping",e.value);location.reload();return}
  if(e.id==="rhine-adaptive"){localStorage.setItem("rhine.adaptive",e.value);Je?.rhineMotion?.adaptive(e.value==="on");return}`);
  edit('<h3>排列与浏览</h3>', '<h3>排列与浏览</h3><label class="settings-row"><span>流派来源<small>切换后刷新，仅改变专辑分组</small></span><select id="rhine-grouping" aria-label="流派来源"><option value="tags" ${useRhineTags?"selected":""}>通用智能分类（离线）</option><option value="host" ${useRhineTags?"":"selected"}>本地自定义规则</option></select></label>');
  edit('<details class="quality-advanced">','<label class="settings-row"><span>运动分辨率<small>按实际帧时间调节，静止后恢复原画质</small></span><select aria-label="运动分辨率" id="rhine-adaptive"><option value="off">固定 75%</option><option value="on" ${rhineOption("adaptive","off")==="on"?"selected":""}>自适应 55%–85%</option></select></label><details class="quality-advanced">');
- before('class RhineMotion {',[MotionBudget,preparePrint,swapPrint,stagedPrint,warmNeighbors,clearNeighbors,takeNeighbor].map(f=>f.toString()).join(';'));
+ before('class RhineMotion {',[MotionBudget,preparePrint,swapPrint,stagedPrint,warmNeighbors,clearNeighbors,takeNeighbor].map(f=>f.toString().replaceAll('\r\n','\n')).join(';'));
  edit('this.o=owner;this.until=0;', 'this.o=owner;this.auto=typeof rhineOption==="function"&&rhineOption("adaptive","off")==="on";this.budget=new MotionBudget();this.scale=75;this.until=0;');
  edit(' resize(w,h){\n  if(this.failed)',` adaptive(enabled){
   this.auto=enabled;this.budget=new MotionBudget();
@@ -745,7 +746,7 @@ function padView(){
   tips.hidden=!key;if(key)tips.innerHTML=context[key].map(hint).join('')+'<output>'+info+'</output>'
  },move(d){
   if(mode==='help'){el('section').scrollTop+=d*60;return}
-  index=(index+d+options.length)%options.length;paint();content.children[index]?.scrollIntoView({block:'nearest'})
+  if(!options.length)return;index=(index+d+options.length)%options.length;paint();content.children[index]?.scrollIntoView({block:'nearest'})
  },confirm(){options[index]?.[1]()}}
 }
 
@@ -755,8 +756,12 @@ function mountPad(transport){
  function poll(p,t,send,detail){
   if(!p){controllers.clear();return}
   // Each device tracks its own baseline and edges. An idle virtual pad never claims focus.
+  let owner=seek==null?null:pad?.index;
   for(const [index,c] of controllers){
    c.poll(c.device,t,(...args)=>{
+    // Keep every device's edge history current, including mirrored inputs.
+    if(owner!=null&&owner!==index)return;
+    owner=index;
     if(pad!==c.device&&pad?.index!==index){
      if(seek!=null)return;
      pad=c.device;lyric=-1;mark(null);releaseList();context=''
@@ -765,7 +770,7 @@ function mountPad(transport){
    },detail)
   }
  }
- let panel,pad,check=0,active=false,blocked=false,chosen=null,context='',seek=null,lyric=-1,deadline=0,lastTrack,seenAlbum,albumBusy=false;
+ let panel,pad,check=0,active=false,chosen=null,context='',seek=null,lyric=-1,deadline=0,lastTrack,seenAlbum,albumBusy=false;
  const page=()=>Yt?'panel':Qt?'lyrics':gt.openingOrDetail?'tracks':'shelf';
  function mark(node,scroll=true){
   if(chosen!==node){chosen?.classList.remove('rl-chosen');chosen=node;chosen?.classList.add('rl-chosen')}
@@ -781,13 +786,14 @@ function mountPad(transport){
  }
  function follow(){lyric=-1;mark(null);M0.resumeFollow()}
  function moveLyric(d){
-  if(!M0.lines?.length)return;
+  if(!M0.lines?.length||!M0.heights?.offsets?.length||!M0.viewport)return;
   M0.manual();M0.scrollMotion=undefined;
-  const i=lyric>=0?lyric:Math.max(0,M0.anchor);
+  const i=lyric>=0?lyric:Math.max(0,M0.anchor||0);
   lyric=Math.min(M0.lines.length-1,Math.max(0,i+d));deadline=performance.now()+5000;
-  const top=M0.heights.offsets[lyric];
+  const offsets=M0.heights?.offsets;if(!offsets||!Number.isInteger(lyric)||lyric<0||lyric>=offsets.length)return;
+  const top=offsets[lyric];
   if(Number.isFinite(top)){M0.viewport.scrollTop=top;M0.scroll=M0.viewport.scrollTop;M0.renderWindow()}
-  mark(M0.rows.get(lyric)?.node,false)
+  mark(M0.rows?.get(lyric)?.node,false)
  }
  function menu(){
   const open=n=>{panel.close();cl(n)};
@@ -801,6 +807,7 @@ function mountPad(transport){
  function system(k){
   if(k==='back'||k==='menu'){Vi();return}
   const nodes=[...document.querySelectorAll('#music-panel-root button:not(:disabled),#music-panel-root select:not(:disabled),#music-panel-root input:not(:disabled),#music-panel-root summary')].filter(el=>!el.closest('[hidden],[inert]')&&el.getClientRects().length);
+  if(!nodes.length)return;
   const focused=nodes.includes(chosen)?chosen:document.activeElement;
   const d=k==='up'||k==='left'?-1:1;
   if(k==='up'||k==='down'){
@@ -809,8 +816,8 @@ function mountPad(transport){
   else if(k==='left'||k==='right'){
    if(focused?.tagName==='SELECT'){
     const opts=[...focused.options].filter(o=>!o.disabled);
-    const target=opts[opts.indexOf(focused.selectedOptions[0])+d];
-    if(target){focused.value=target.value;focused.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(!opts.length)return;const cur=opts.indexOf(focused.selectedOptions?.[0]);const target=opts[cur<0?0:Math.max(0,Math.min(opts.length-1,cur+d))];
+    if(target&&target!==focused.selectedOptions?.[0]){focused.value=target.value;focused.dispatchEvent(new Event('change',{bubbles:true}))}
    }else if(focused?.type==='range'){
     if(d>0)focused.stepUp();else focused.stepDown();
     for(const event of ['input','change'])focused.dispatchEvent(new Event(event,{bubbles:true}))
@@ -821,7 +828,7 @@ function mountPad(transport){
  const places=new Map();
  let list=null,position=null,box=null,goal=null,previousTime=0;
  function releaseList(){
-  list=null;position=null;box=null;goal=null
+  list?.watch?.disconnect();list=null;position=null;box=null;goal=null
  }
  function details(id){
   const key=id??rt[jt]?.album?.id??jt;
@@ -832,17 +839,23 @@ function mountPad(transport){
    box=document.querySelector('#album-detail-content');
    if(position.tab!==H0)Zl(position.tab)
   }
-  if(list&&list.tab===H0&&list.root?.isConnected&&(!list.rows.length||list.rows[0].isConnected))return;
+  if(list&&list.tab===H0&&list.root?.isConnected&&!list.dirty&&(!list.watch||!list.watch.takeRecords().length)&&list.rows[0]?.isConnected&&list.rows.at(-1)?.isConnected)return;
+  list?.watch?.disconnect();
   if(position.tab!==H0){position.tab=H0;position.zone='tabs';goal=null}
   const root=document.querySelector('#album-tab-content');
-  if(!root)return;
+  if(!root){list=null;return}
   const rows=[...root.querySelectorAll('.track-row:not(:disabled)')];
   let disc=0;
   const discs=rows.map(row=>{if(row.previousElementSibling?.classList.contains('disc-heading'))disc++;return disc});
   let index=rows.findIndex(b=>b.dataset.track===position.track);
   if(index<0)index=Math.max(0,rows.findIndex(b=>b.dataset.track===i0?.currentTrack?.id));
   list={root,tab:H0,rows,discs,index};
-  if(box)box.scrollTop=position[H0];
+  if(typeof MutationObserver!=='undefined'){
+   const current=list;
+   current.watch=new MutationObserver(()=>{current.dirty=true});
+   current.watch.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','data-track']})
+  }
+  if(box)box.scrollTop=position[H0]??0;
   if(position.zone==='tabs'||H0==='about'||!rows.length){
    position.zone='tabs';mark(document.querySelector('#tab-'+H0),false)
   }else selectRow(index,position.track==null?'center':'restore')
@@ -998,16 +1011,18 @@ function mountPad(transport){
  document.addEventListener('visibilitychange',reset,{signal:rhineLife.signal});
  return time=>{
   const replay=trial15.replay;if(pad?.id==='R17 test'&&!replay){reset();active=false;pad=null}
-  if(!replay&&(blocked||time<check))return;
+  if(!replay&&time<check)return;
   if(document.hidden||!document.hasFocus()){if(active)reset();active=false;check=time+200;return}
   let pads;
-  try{pads=replay?[replay]:navigator.getGamepads()}catch{blocked=true;window.rhinePadInfo='手柄接口不可用';return}
-  for(const [index,c] of controllers)if(!pads[index]?.connected||pads[index].id!==c.device.id)controllers.delete(index);
+  try{pads=replay?[replay]:navigator.getGamepads()}catch{reset();active=false;pad=null;check=time+1000;window.rhinePadInfo='手柄接口不可用';return}
+  for(const [index,c] of controllers)if(!pads[index]?.connected||pads[index].id!==c.device.id){controllers.delete(index);if(pad?.index===index){seek=null;pad=null;releaseList();mark(null)}}
   for(const device of pads){
    if(!device?.connected||!device.buttons?.length)continue;
    if(!controllers.has(device.index))controllers.set(device.index,{poll:padState()});
    controllers.get(device.index).device=device
   }
+  const pressedPad=Array.from(controllers.values()).find(c=>c.device.buttons.some(b=>b?.pressed||b?.value>.65))?.device;
+  if(pressedPad&&pressedPad.index!==pad?.index&&seek==null){pad=pressedPad;lyric=-1;mark(null);releaseList();context=''}
   pad=controllers.get(pad?.index)?.device||controllers.values().next().value?.device;
   if(!pad?.connected){if(active)reset();active=false;window.rhinePadInfo='等待手柄';check=time+750;return}
   if(pad.id==='R17 test'&&active&&window.rhinePadInfo!=='R17 输入回放')reset();if(!active){touched=performance.now();if(!replay)Lt('手柄已连接 · View 查看按键')}
@@ -1021,7 +1036,7 @@ function mountPad(transport){
   }
   if(view==='tracks'&&gt.phase==='detail')details(album);
   if(view==='lyrics'&&lyric>=0&&performance.now()>deadline)follow();
-  if(view==='lyrics'&&lyric>=0&&M0.rows.get(lyric)?.node!==chosen)mark(M0.rows.get(lyric)?.node,false);
+  if(view==='lyrics'&&lyric>=0&&M0.rows?.get(lyric)?.node!==chosen)mark(M0.rows?.get(lyric)?.node,false);
   poll(pad,time,send,view==='tracks'&&!panel.mode);
   if(view==='tracks')glide(time);
   const tab=view==='tracks'&&position?.zone==='tabs';
@@ -1059,7 +1074,7 @@ function reusePrint(c,record,seed,edge){
  swapPrint(c,item)
 }
 function fastSwitch(s,edit){
- edit('function swapPrint(c,item){',cachePrint.toString()+';'+reusePrint.toString()+';function swapPrint(c,item){');
+ edit('function swapPrint(c,item){',cachePrint.toString().replaceAll('\r\n','\n')+';'+reusePrint.toString().replaceAll('\r\n','\n')+';function swapPrint(c,item){');
  edit('old.dispose()\n}', 'cachePrint(c,old)\n}');
  edit('swapPrint(c,preparePrint(c,record,seed,edge));','reusePrint(c,record,seed,edge);');
  edit('c.prefetched?.clear()','c.prefetched?.clear();for(const p of c.printPool?.values()||[])p.texture.dispose();c.printPool?.clear()');
@@ -1085,7 +1100,7 @@ function sequencePatch(edit){
          if(!ui.stop)later=pair(avoidBounce(sequence(all,next.id),next.id,st.transport==="playing"?id:actual.previous(next.id)),next.id,1)
        }else later=pair(avoidBounce(order,next.id,id),next.id,1);
      }`);
- edit('function locate(ids,st){',avoidBounce.toString()+';function locate(ids,st){');
+ edit('function locate(ids,st){',avoidBounce.toString().replaceAll('\r\n','\n')+';function locate(ids,st){');
  edit('const prev=!last?null:base.includes(last)?{id:last,order:base}:all.includes(last)?{id:last,order:[last,...base]}:null;',`
    const back=base.includes(last)?base:all.includes(last)?[last,...base]:null;
    const prev=last&&back?{id:last,order:avoidBounce(back,last,id)}:null;`);
@@ -1102,7 +1117,12 @@ function patch(buf){
  function edit(a,b){if(s.split(a).length!==2)throw Error('missing '+a);s=s.replace(a,()=>b)}
  edit('const rhineClock=pace60();','const trial15={replay:null};const rhineClock=pace60();');
  fastSwitch(s,edit);sequencePatch(edit);
- edit('function twKeyBindings() {','function twKeyBindings() {'+padState.toString()+';'+padView.toString()+';'+mountPad.toString()+';const readPad=mountPad(transport);window.rhinePadTick=n=>{try{readPad(n)}catch(err){window.rhinePadTick=null;console.warn("Gamepad",err)}};');
+ edit("  }, 1000);\n})();","  }, 1000);\n  rhineCleanup(()=>clearInterval(introTimer));\n})();");
+ edit("for(const a of albums)for(const t of a?.tracks||[]){","for(const a of Array.isArray(albums)?albums:[])for(const t of Array.isArray(a?.tracks)?a.tracks:[]){");
+ edit("for(const a of fullCache?.albums||[])for(const t of a?.tracks||[])","for(const a of Array.isArray(fullCache?.albums)?fullCache.albums:[])for(const t of Array.isArray(a?.tracks)?a.tracks:[])");
+ edit("(result?.queue||[]).filter(t=>t?.id)","(Array.isArray(result?.queue)?result.queue:[]).filter(t=>t?.id)");
+ edit("id=result?.rows[n]","id=result?.rows?.[n]");
+ edit('function twKeyBindings() {','function twKeyBindings() {'+padState.toString().replaceAll('\r\n','\n')+';'+padView.toString().replaceAll('\r\n','\n')+';'+mountPad.toString().replaceAll('\r\n','\n')+';const readPad=mountPad(transport);let padRetryAt=0;window.rhinePadTick=n=>{if(n<padRetryAt)return;try{readPad(n)}catch(err){padRetryAt=n+1500;console.warn("Gamepad",err)}};');
  edit('Ta.begin(n),Je.rhineMotion','Ta.begin(n),window.rhinePadTick?.(n),Je.rhineMotion');
  edit('+" ms · CPU95 "+stats.cpuP95','+" ms · "+(window.rhinePadInfo||"")+" · CPU95 "+stats.cpuP95');
  edit('if(header)new ResizeObserver(dock).observe(header);','if(header){const observer=new ResizeObserver(dock);observer.observe(header);rhineCleanup(()=>observer.disconnect())}');
@@ -1142,7 +1162,7 @@ if(require.main===module){
  const source=fs.existsSync(bak)?fs.readFileSync(bak):current, result=patch(source);
  const desired=undo?source:result;
  if(current.equals(desired)){console.log('Already in requested state');process.exit(0)}
- if(hash(current)!=='CB19B6BA18706618E6E254D41C3EE51ECD164EE101D086EA0D70F8262285FF13'&&hash(current)!=="FF31971507EE1FFF0B571EA13922D3B3AA4F892AAEA8D34278024FABF764CE8F"&&hash(current)!=="E35FDFB09A9C39AB1772AE2ECFCC4BF2B57520AA5BEFEB3DE6291B1A14109256"&&hash(current)!=="DAC105C6659935F21148909ECF1C2695EDC7D7A04219636A80B8A39AD63BD134"&&hash(current)!=="1914E923E06DB3C5ABC8D683091D7EEED3C3E419C46CE649ED367BC0054DF012"&&hash(current)!=="3EE1F64FD1291E42496499F91F72C98BB44784D40DA7CC92467C67F61BEA9AAD"&&hash(current)!=="22703496578BB4B40A230F80722B26740847CA9057E0C76C141FD9ED547152C9"&&hash(current)!=="94FD97DD8D484D2EC83985192DC5DA323F6A3163DC3F03CC705E9EB5C2969CDC"&&hash(current)!=="75C9EC998991DBD81F3BEA70B77361075AC59C9A1306842B597B02B2577C7D84"&&hash(current)!=="B9EE99F23992C9C4FA0523AD9DBA2160FEB094D1BD72E683070953184F40E185"&&hash(current)!=="A6B6EB95C12EB44451C420DFC1E5346CFF13F8895EC1FCCE9C5154269DCA4965"&&hash(current)!=="99E7E0CED945815F1475C949F0F2AC8DEA8FE929EBF47BF0F15C98A15B9DE4D3"&&hash(current)!=="8CF374D8DD1879C0F2FE4B645FD728D3402F021DE4F95D05751225795E0C600B"&&hash(current)!=="2871D916C4A748C5A64D1CB09C27775C24AAE9A3B71735BB73F5D4858B41D036"&&hash(current)!=="C4DA208E6912865825CDFE3C90C7BDA0ABB3173644B4BFF90566BADFF5A8A984"&&hash(current)!=="6829D419B45E5BB468D665561BD5D154710FEA4BC79E0340E250AC9CB68BD670"&&hash(current)!=="11183215A05A71C6B5628770FEF4AA2D91005F95176D8CB18952D20E11810916"&&hash(current)!=="1757CE0AF18B5B2ABE26208DCD18CDD75B1DF89BFC605EAE7D1219405A4D5972"&&hash(current)!=="B5346A1F84344314C482DA9DFEB29CB75890EFD57294C2ABFD8738EC7323FB93"&&hash(current)!=="E4361B3E74A23B3496BDDBD9BA872E87AC3974ACCC0A9283ACB88270EFBD9D0B"&&hash(current)!=="6298E01244AC2721E5AD43C069712DB381D2E02E3328A78241C492B258E815D7"&&hash(current)!=="9FBD34DAF6F806B2294594B50F86D68111CBD2CA749184C34F64B5CC7735E445"&&hash(current)!=="F95694E6D31E9B1625FBF1B4B62C147210EFFEC26C71141734D1CFFE8A23F6A9"&&hash(current)!=="130910BEE9837D4B6278A56308816492C66F9D13D7A5979FDEF309B1B68ED93D"&&hash(current)!=="4EC4B55586C469C165D31918C4CB339EE054643E71CD31C992FC25C17CD15F0B"&&!current.equals(undo?result:source))throw Error('Unexpected file. Stopped.');
+ if(!['306270D0DDAA941E29B11CFCEED78A112C6D1CEAEE0D1AD78DA1B42EA26EB34C','A4A2297BE47B00C81AF5D43CEF7E99DE7B5C7E0D2AE882172BCAB40469BE19CF'].includes(hash(current))&&hash(current)!=='CB19B6BA18706618E6E254D41C3EE51ECD164EE101D086EA0D70F8262285FF13'&&hash(current)!=="FF31971507EE1FFF0B571EA13922D3B3AA4F892AAEA8D34278024FABF764CE8F"&&hash(current)!=="E35FDFB09A9C39AB1772AE2ECFCC4BF2B57520AA5BEFEB3DE6291B1A14109256"&&hash(current)!=="DAC105C6659935F21148909ECF1C2695EDC7D7A04219636A80B8A39AD63BD134"&&hash(current)!=="1914E923E06DB3C5ABC8D683091D7EEED3C3E419C46CE649ED367BC0054DF012"&&hash(current)!=="3EE1F64FD1291E42496499F91F72C98BB44784D40DA7CC92467C67F61BEA9AAD"&&hash(current)!=="22703496578BB4B40A230F80722B26740847CA9057E0C76C141FD9ED547152C9"&&hash(current)!=="94FD97DD8D484D2EC83985192DC5DA323F6A3163DC3F03CC705E9EB5C2969CDC"&&hash(current)!=="75C9EC998991DBD81F3BEA70B77361075AC59C9A1306842B597B02B2577C7D84"&&hash(current)!=="B9EE99F23992C9C4FA0523AD9DBA2160FEB094D1BD72E683070953184F40E185"&&hash(current)!=="A6B6EB95C12EB44451C420DFC1E5346CFF13F8895EC1FCCE9C5154269DCA4965"&&hash(current)!=="99E7E0CED945815F1475C949F0F2AC8DEA8FE929EBF47BF0F15C98A15B9DE4D3"&&hash(current)!=="8CF374D8DD1879C0F2FE4B645FD728D3402F021DE4F95D05751225795E0C600B"&&hash(current)!=="2871D916C4A748C5A64D1CB09C27775C24AAE9A3B71735BB73F5D4858B41D036"&&hash(current)!=="C4DA208E6912865825CDFE3C90C7BDA0ABB3173644B4BFF90566BADFF5A8A984"&&hash(current)!=="6829D419B45E5BB468D665561BD5D154710FEA4BC79E0340E250AC9CB68BD670"&&hash(current)!=="11183215A05A71C6B5628770FEF4AA2D91005F95176D8CB18952D20E11810916"&&hash(current)!=="1757CE0AF18B5B2ABE26208DCD18CDD75B1DF89BFC605EAE7D1219405A4D5972"&&hash(current)!=="B5346A1F84344314C482DA9DFEB29CB75890EFD57294C2ABFD8738EC7323FB93"&&hash(current)!=="E4361B3E74A23B3496BDDBD9BA872E87AC3974ACCC0A9283ACB88270EFBD9D0B"&&hash(current)!=="6298E01244AC2721E5AD43C069712DB381D2E02E3328A78241C492B258E815D7"&&hash(current)!=="9FBD34DAF6F806B2294594B50F86D68111CBD2CA749184C34F64B5CC7735E445"&&hash(current)!=="F95694E6D31E9B1625FBF1B4B62C147210EFFEC26C71141734D1CFFE8A23F6A9"&&hash(current)!=="130910BEE9837D4B6278A56308816492C66F9D13D7A5979FDEF309B1B68ED93D"&&hash(current)!=="4EC4B55586C469C165D31918C4CB339EE054643E71CD31C992FC25C17CD15F0B"&&!current.equals(undo?result:source))throw Error('Unexpected file. Stopped.');
  cp.execFileSync(process.execPath,['--input-type=module','--check'],{input:desired,stdio:['pipe','ignore','inherit']});
  if(!fs.existsSync(bak))fs.writeFileSync(bak,source,{flag:'wx'});
  if(hash(fs.readFileSync(bak))!==original)throw Error('Backup verification failed');
